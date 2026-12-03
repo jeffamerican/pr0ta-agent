@@ -48,6 +48,7 @@ Use these only when the user asks for the capability; they are not a ranking.
 - **Scripted camera trajectory from one image:** `minimax/h3-max/multi-angle/image-to-video` follows 2–12 camera keyframes (normalized time, azimuth, elevation, distance) around a frozen or animated scene.
 - **Images pinned to exact frame positions:** FLUX 3 keyframes (1–10 images on a 24 fps timeline); FLUX 3 also has a Draft→Enhance lifecycle.
 - **Single takes up to 30 seconds:** Seedance 2.5 routes (4–30 s) and Wan 3.0 / Prime (2–30 s).
+- **Lower-cost 480p/720p iterations:** use Seedance 2.5 Flash on ModelArk. See `reference/seedance-2.5-prompt-craft.md` for reference and delivery choices.
 - **Audio owns the timing:** LTX 2.5 audio-to-video builds picture around a required source track; lip-sync routes animate a still or clip to finished dialogue.
 - **Performance transfer from a driving video:** motion-control routes; read `reference/motion-transfer.md`.
 - **Native 4K:** BytePlus ModelArk Seedance 2.5 (explicit per-request approval when pricing is unknown), fal Seedance 2.5 standard/US, Gemini Omni Flash 1.1 (`4k`), and Kling V3/O3 4K routes. BytePlus and fal also finish native 480p drafts at 4K; MuAPI documents only 1080p draft completion. Read `reference/draft-to-final.md`.

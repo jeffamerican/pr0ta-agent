@@ -1,5 +1,7 @@
 # Seedance 2.5 Prompt Craft
 
+For lower-cost 480p/720p iterations, choose `byteplus/seedance-2.5-flash-{mode}` for text, first frame, first/last, references, edit or extend. It delivers 8-bit video with optional synchronized audio. Use an explicit 4–30 s duration for generation or extension. Edit follows the source's length. Reference routes take up to 10 images, 5 clips and 5 audio references. In the prompt, assign each reference a concrete job, keep the cast small, and use a short excerpt for motion or sound. Flash has no native draft completion. [ModelArk feature guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-5)
+
 How to write a Seedance 2.5 prompt that the model follows. `seedance-2.5.md` owns routes, request fields, durations, and reference limits; this file owns the writing. The authority is ByteDance's Dreamina Seedance 2.5 prompt guide on BytePlus (https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide, updated 2026-10-16; rendered by JavaScript, so read it in a browser), plus production experience. Where the two differ, the provider guide wins. Grade every prompt with `pr0ta-prompting/reference/prompt-rubric.md` before you submit it.
 
 ## Shape of a Prompt

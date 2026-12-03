@@ -1,85 +1,102 @@
-# Seed Audio 1.0 on PR0TA
+# Seed Audio 1.5 on PR0TA
 
-Read this when the resolved `dialogue_model` is Seed Audio 1.0
-(`bytedance/seed-audio-1.0`). Seed Audio renders a whole sound brief as one
-take: dialogue plus the room tone, ambience, music and effects you describe.
-Prompt order by operation (text-to-audio, audio-reference, image-to-audio) is in
-`pr0ta-prompting` → `reference/model-modality-guides.md` → "Seed Audio 1.0".
-Confirm fields with `models_get_defaults(model_id)`.
+Seed Audio renders scripted dialogue, reactions, room tone, music and effects as one
+continuous performance. Resolve the endpoint and its fields with `models_get_defaults`.
+The Audio Generator lists scene generation under Dialogue and picture dubbing,
+translation and stem separation under Audio Post. Prefer native BytePlus on a
+production with ModelArk access. Explicit Fal endpoints are available for
+comparison and fallback.
 
-## Request contract
+| Job | Native ModelArk model | PR0TA tool |
+|---|---|---|
+| Generate a scripted audio scene, narration, or still-guided sound scene | `byteplus/seed-audio-1.5/text-to-audio` | `generation_submit` with `mode: txt_to_speech`, or the Performances page for whole-scene takes |
+| Score a source video or re-perform its exact dialogue | `byteplus/seed-audio-1.5/video-to-audio` | `audio_stem_separate` with the video asset and complete script in `prompt` |
+| Translate and dub English or Chinese source speech | `byteplus/seed-audio-1.5/video-translation` | `audio_stem_separate` with the video asset and `options.target_language` |
+| Split a scene mix for post | `byteplus/seed-audio-1.5/stem-separation` | `audio_stem_separate` with the mixed audio asset and optional stem directions |
 
-| Field | Contract |
-|---|---|
-| `prompt` | Required. At most 2,048 characters; longer prompts are rejected, not truncated. On `generation_submit` the `text` you send becomes the prompt. |
-| `audio_urls` | Up to 3 reference clips. The prompt names them by order: `@Audio1`, `@Audio2`, `@Audio3`. |
-| `image_url` | One reference image. Cannot be combined with `audio_urls`. |
-| `voice` | A preset voice name or cloned voice id. |
-| `speed`, `volume` | Multipliers from 0.5 to 2. |
-| `pitch` | Semitones from -12 to 12. |
-| `output_format`, `sample_rate` | `mp3`, `wav`, `pcm` or `ogg_opus`; 8,000 to 48,000 Hz. |
+For translation, ModelArk accepts `options.custom_subtitle` and Fal accepts `options.subtitle_url`.
+Use an SRT when exact translated dialogue and timing are already approved. For machine translation,
+use `options.glossaries` to preserve specific terms. Supply one of these options per job.
 
-Pass `audio_urls`, `image_url`, `speed`, `volume` and `pitch` inside
-`voice_settings` on `generation_submit`; PR0TA forwards the fields the model's
-schema defines.
+## Prepare and prompt a scene
 
-Use one kind of voice source per request: reference clips, one reference
-image, or one preset voice. PR0TA rejects `audio_urls` together with
-`image_url`. A request carries at most one preset voice, and scene rendering
-never mixes a preset voice with reference clips, so for a multi-speaker take
-either give every speaker a reference clip or describe the voices in writing.
-On `generation_submit` one request speaks for one named speaker: the
-Operator renders a multi-speaker scene on the Performances page, or as
-single-speaker lines each naming its speaker.
+Get the approved Casting voices and keep one consistent reference per recurring
+speaker. A scene render uses the first reference clip per speaker. Seed Audio
+generates from reference audio rather than a reusable preset or clone ID. In
+Casting an audition is generated from a voice brief or clean reference and can
+be approved as the character's recording. Use 10–30 seconds of clean single
+speaker audio as the PR0TA reference target. Use the approved clip or a clean
+source the production can use, with the reference roles fixed before submitting.
 
-## Writing a Seed Audio prompt
-
-Write a production brief in playback order: what the take is, the space, who
-speaks, their exact lines, then ambience, music and effects, then how it ends.
-Bind each reference to one job.
+Write the space, mic perspective, language and voice traits. Give the exact
+spoken words in quotes. Put performance, ambience, music, effects, relative
+levels and timing outside the quotes. When timing matters, use windows like
+`[0s:5s]`. Target a readable brief with a few salient sounds. Allow time for
+pauses and reactions. A window guides performance and must be checked against
+the delivered audio before editing.
 
 ```text
-Generate one continuous cinematic audio take in English. Keep dialogue clear and natural.
-Include bracketed sound effects, room tone, music, pauses, and delivery notes as audio direction; do not speak bracketed cues or speaker labels.
+English dialogue, close-miked inside a stalled van at night. MARA matches
+@Audio1, JONAS matches @Audio2. Steady rain on the roof under both voices.
 
-Voice references:
-- MARA: match @Audio1
-- JONAS: match @Audio2
-
-Audio script:
-MARA (voiced by @Audio1) says: "[low, urgent] [rain on a tin roof] They're already inside."
-JONAS (voiced by @Audio2) says: "[a long pause] Then we go out the back."
+[0s:3s] MARA, low and urgent: "They're already inside."
+[3s:5s] A door scrapes open outside. Both speakers pause.
+[5s:8s] JONAS, controlled: "Then we go out the back."
+Let the rain carry the tail. No music.
 ```
 
-- Bracketed cues are direction, not words. Put them before the line they shape.
-- Without a reference, describe each speaker's voice in a few words (age,
-  timbre, accent, energy) and keep that description identical across requests.
-- A reference clip is one person speaking for 10 to 30 seconds, never speech
-  PR0TA generated: PR0TA refuses a generated or shorter clip, removes music
-  and noise when it can, and trims every clip to under 30 seconds (a scene
-  render uses only the first clip per speaker). An approved Casting voice is
-  used exactly as approved.
-- A recurring speaker needs a fixed voice, not a fresh clip per request:
-  name the speaker (`character_name`) and their approved Casting voice is
-  applied (`pr0ta-audio` → "One voice per speaker").
+- Use sequential reference tokens `@Audio1` through `@Audio6`, in the final
+  attachment order. For `generation_submit`, pass project asset IDs in
+  `reference_audio_asset_ids` or URLs in `voice_settings.audio_urls`.
+- Use either up to six audio clips or one `voice_settings.image_url`.
+  A reference image establishes the environment. Describe its observable
+  actions and their sound. On BytePlus, set
+  `voice_settings.speaker_id` for a fixed ModelArk voice and refer to it as
+  `@Audio 1`. Use the voice lock when the character already has a Casting
+  approval. For provider IDs available on this integration, use BytePlus's
+  supported speaker list. The Fal endpoint accepts recordings and written
+  voice direction.
+- Native ModelArk exposes `voice_settings.speech_rate`,
+  `loudness_rate`, `pitch_rate`, and `include_subtitles`; use its schema
+  for ranges. Fal uses `speed` and `volume` multipliers and pitch semitones. Leave them neutral for an approved voice unless the scene calls
+  for adjustment. Pick WAV for post. Request a planned length for pricing
+  via `duration` on `generation_submit` and include timing in the prompt.
+- PR0TA caps the prompt at 10,000 characters. The model's output limit is six
+  minutes per request. Performances keeps coached beats together where they
+  fit and assembles a take from segments when needed.
+- For Operator missions, use a self-contained dialogue brief for a mixed scene
+  without locked speakers. For recurring cast, generate the approved characters' lines
+  individually or use the Performances page for a continuous cast scene. Use `character_name` for a single recurring speaker and follow the
+  approved voice lock. For instrumental score or effects-only jobs, use the
+  dedicated music or SFX generator.
 
-## Scene dialogue with Seed Audio
+## Post to picture
 
-When a scene is rendered through the Performances path (`pr0ta-audio` → "Scene
-dialogue takes") with Seed Audio, PR0TA builds the prompt above from the
-scene's lines, speaker voices and cues, splits the scene into requests that fit
-the 2,048-character prompt, about two minutes of speech, and the voice-source
-rules above (keeping coached beats together where they fit), renders each
-variant, and joins the parts into one take per variant. More splits mean more
-seams: a scene whose speakers share one kind of voice source (all reference
-clips, at most three speakers) renders in fewer, more continuous requests.
+- For a native soundtrack pass, describe what should be audible against the
+  source picture. Explicitly say there is no speech if the source is silent
+  and only effects or ambience are requested.
+- For ADR, give the complete script verbatim. Time the lines to the source
+  clip and leave headroom for pauses and breaths. A four-second to six-minute
+  MP4/MOV is required. If needed, send up to six ordered clean reference
+  clips via `options.audio_urls` and identify the corresponding speakers.
+  This returns a separate audio asset. Compare it to picture and spot-check
+  every speech sync point.
+- For translation, pass an English or Chinese source video and a target
+  language such as `fr` or `es-MX`. The result includes dubbed audio, dubbed
+  video and any returned SRTs. On BytePlus, use `options.glossaries` with
+  `{source, target?}` entries for proper names, or `options.custom_subtitle`
+  with a UTF-8 target-language SRT URL for approved dialogue and cue timing.
+  `options.dialogue_enhancement` reduces masking from the background.
+  Check names, intent, timing and mouth sync
+  before replacing anything in the timeline.
+- For stems, pass a two-second to six-minute WAV or MP3. Start with dialogue,
+  effects and music, and specify distinct speakers only when needed. Check
+  bleed, ambience gaps and level changes before rebuilding the mix.
+- Wait for `tasks_get`. Read `result_refs.stems` for audio, and `video`,
+  `subtitles`, and `source_subtitles` for a translated clip when returned.
+  Transcribe generated dialogue for word-level cuts. Use a dedicated lip-sync
+  operation if the new dialogue requires changes to the mouth performance.
 
-## Checks
-
-- Listen for spoken cue text or speaker labels; if a take reads them aloud,
-  move the direction into brackets or shorten it.
-- Transcribe the take (`pr0ta-audio` → "Time-indexing") before cutting on its
-  words; effects and music in the take do not index as words.
-- A mixed take (dialogue with effects and music) is harder to rebalance in the
-  timeline. When the mix must be adjusted later, render dialogue-only takes and
-  add music and effects as separate assets (`pr0ta-music`).
+[BytePlus prompting guide](https://docs.byteplus.com/en/docs/modelark/seed-audio-1-5-prompt-guide)
+[BytePlus Audio Generation API](https://docs.byteplus.com/en/docs/modelark/generate-audio-api)
+[fal endpoint guide](https://fal.ai/seed-audio-1.5)

@@ -41,7 +41,7 @@ Every generation step resolves its model from the platform:
 |---|---|
 | ElevenLabs v4 (`eleven_v4`, `eleven_v4_turbo`) or v3 (`eleven_v3`) | `reference/elevenlabs-v3-audio-tags.md` |
 | Gemini TTS routes (`fal-ai/gemini-3.1-flash-tts`, `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`) | `reference/gemini-tts.md` |
-| Seed Audio 1.0 (`bytedance/seed-audio-1.0`) | `reference/seed-audio.md` |
+| Seed Audio 1.5 (`byteplus/seed-audio-1.5/text-to-audio` or `bytedance/seed-audio-1.5/text-to-audio`) | `reference/seed-audio.md` |
 | Any other route | its `models_get_defaults` fields |
 
 Prompt grammar per model family (ElevenLabs V4/V3, Gemini TTS, Seed Audio) is in
@@ -55,10 +55,14 @@ Capabilities, for when the user asks for one:
 - **Separate style direction and multi-speaker config:** Gemini TTS routes take
   `style_instructions` and `speakers`; the Fal Gemini 3.1 Flash TTS route also
   takes `language_code`, `temperature` and `output_format`.
-- **Voice from a reference clip without cloning:** Seed Audio takes up to three
+- **Voice from a reference clip without cloning:** Seed Audio 1.5 takes up to six
   reference audio clips, or one reference image, per request. The Operator
   uses a clip only as a named speaker's approved voice; a recurring speaker
   needs a fixed voice (see "One voice per speaker").
+- **Dubbing, translation and stems:** `audio_stem_separate` handles Seed Audio 1.5
+  from a project asset. Use the exact script for picture ADR, a target language
+  for translation, or optional track directions for a stem split. See
+  `reference/seed-audio.md`.
 - **A cloned or designed voice:** `voices_clone` and `voices_design` create
   ElevenLabs voices; use them with an ElevenLabs TTS model.
 
@@ -207,8 +211,7 @@ Whole-scene takes have no MCP tool. With MCP tools (and in-app):
 
 REST: `POST /api/audio/dialogue/v3` with `projectId`, `sceneNumber`,
 `lines` (`[{speaker, text, cues?}]`), `voices` (speaker name → voice config:
-`voice_id` for ElevenLabs; `voice_settings` with `audio_urls`, `image_url` or
-`voice` for Seed Audio), `model` (always pass the `dialogue_model` from
+`voice_id` for ElevenLabs; `voice_settings` with `audio_urls` or `image_url` for Seed Audio), `model` (always pass the `dialogue_model` from
 `models_preferred`; this route does not look it up), and optional `variants`
 and `attachToAssetUid`. It returns a `task_id`; poll it with `tasks_get`.
 

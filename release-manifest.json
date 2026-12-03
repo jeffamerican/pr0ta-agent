@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07481-gif",
-  "bundle_sha256": "619c7e75a029b1fe914c7804a863dc8135ead1c11060a0a256595cfbbd97bfdd",
+  "platform_revision": "pr0ta-platform-07543-viy",
+  "bundle_sha256": "70992bdd5ef830653d149060d5b8c8696f4ece17237d14442ae671d0cbd38b59",
   "skills": [
     {
       "name": "pr0ta",
@@ -156,11 +156,11 @@
     {
       "name": "pr0ta-audio",
       "description": "PR0TA speech and voice: narration, voiceover, dialogue and scene dialogue takes (text-to-speech), voice clone, voice design, voice changer (speech-to-speech), lip sync audio, transcription, word timing, subtitles, and the time-indexing rule every edit relies on. Read before generating, transcribing or cutting any speech.",
-      "content_sha256": "f8274681a861188986bc9504ba037ddd9a5dca6969f154056d0c5c959d162386",
+      "content_sha256": "b28a781f2ebc16ccb56c1421e0a1a1a5f9e6db03ec6e0560b2a7e9393f54d0bd",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "04fae2c2da5a49cf87cab0e1fb44295be7f900a4884ec0b542e2b6a2da261090"
+          "sha256": "701f0fb8a1af1e5deb570b802477179621f473e812c948f9051e65e12bccb689"
         },
         {
           "path": "reference/elevenlabs-v3-audio-tags.md",
@@ -172,7 +172,7 @@
         },
         {
           "path": "reference/seed-audio.md",
-          "sha256": "6b6554448ae622735e100c054efdb7885cbb40253e4a82cfa857a4e1cfccfa53"
+          "sha256": "cfa65aa767d2b48d4224251cdd88f3f0d33735a7391ba3410d8b7965f2bd8b78"
         }
       ]
     },
@@ -290,11 +290,11 @@
     {
       "name": "pr0ta-image",
       "description": "PR0TA image generation and editing: key frames, reference stills, character sheets (face turnaround, outfit, full-body), posters, title cards and flash cards, storyboard frames, product and location stills, prompt edits, inpaint and outpaint, background removal, relighting, upscale and restoration, image uploads, fan-out for hard text shots, and real, scannable QR codes with a scan check. Read when generating, editing, uploading, or choosing image models.",
-      "content_sha256": "324c234890136ee8ded328641edcb539a890733d010617d124aede36bc5e6c32",
+      "content_sha256": "4f0dabbb7e2bee7b1c4a520d39fcfdbbe422665428d2272f4beeac0b1a7c6e60",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "995b5878fe3807fd2f4fd482586c33a3af8b4cc01e0c5145a04437498bf29c47"
+          "sha256": "a8cf0a86ce17d20c8de256456f306d97e09e5a2f3adeca9155b3a6f44d20a3bc"
         },
         {
           "path": "reference/qr-codes.md",
@@ -366,7 +366,7 @@
     {
       "name": "pr0ta-prompting",
       "description": "PR0TA prompt writing for image, video, speech, music, 3D world, and humanoid motion generation: self-contained prompts, prompt bibles, reference binding and token syntax per model, camera and lighting language, on-screen text and title cards, key frames for image-to-video, video edit/extend prompts, storyboard prompts, negative-phrasing fixes, anti-patterns, and multi-shot consistency. Read before writing any generation prompt.",
-      "content_sha256": "dad70d403012bbdbba4f260a5da4c3fd6c659978cf7325854640803f6bf62ef8",
+      "content_sha256": "c6bda48c151428588045a33704581b6e5d7a2ac56db1878a88a5a89c43f3bdd5",
       "documents": [
         {
           "path": "SKILL.md",
@@ -390,7 +390,7 @@
         },
         {
           "path": "reference/model-modality-guides.md",
-          "sha256": "a2999cf45dd017eb3b42f7c3829bb8dabe037e14aa5e42ab6ffd9e7ea1ecf37a"
+          "sha256": "c71c77609159cc01a73cea146bcff261fecb30d27ac51956075d49ec919b02a1"
         },
         {
           "path": "reference/motion-prompting.md",
@@ -447,11 +447,11 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "241fbd8176bf06d7992d0185e3ac412d58b2c520e1763a70d04edd6241659672",
+      "content_sha256": "c44631e040493c42c68509615110a13a780a27655152319cb0c2c2ace8793098",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "cd61ee7add9988d61b6819bae3a5c8ec20286a768317e939b8130413f4f74ca2"
+          "sha256": "64ed22e452b6ecc48b65c20acde847f9fef144a09d936ccf16ec3e30821a0cb8"
         },
         {
           "path": "reference/cadence-repair.md",
@@ -503,7 +503,7 @@
         },
         {
           "path": "reference/seedance-2.5-prompt-craft.md",
-          "sha256": "892e9a2d59a7926c606288eba1f6ec74c68db7e5232fb72a92b50f67e57f619d"
+          "sha256": "c02ae7f30db820ad497d5e11e386e2a8f7b546ddc06c3957084025eed6b39be0"
         },
         {
           "path": "reference/seedance-2.5-provider-fallback.md",
@@ -519,7 +519,7 @@
         },
         {
           "path": "reference/seedance-2.5.md",
-          "sha256": "bd25bcd85413f513cc7e04ca3ecc138fb2a8c8f39c7c04630b0e950264a1816a"
+          "sha256": "943e548fe1c2ece92923b8d6cf120ca7f88e11a2b616f9a03f062502f46aa538"
         },
         {
           "path": "reference/seedance-global-storyboard.md",

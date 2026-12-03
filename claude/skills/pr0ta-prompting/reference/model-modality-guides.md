@@ -314,17 +314,19 @@ Prompt order: `AUDIO PROFILE → SCENE → DIRECTOR'S NOTES → SAMPLE CONTEXT w
 
 Official source: [Google Gemini speech generation](https://ai.google.dev/gemini-api/docs/speech-generation). PR0TA request fields: `pr0ta-audio/reference/gemini-tts.md`.
 
-### Seed Audio 1.0
+### Seed Audio 1.5
 
 | Operation | Prompt order | Critical rule |
 |---|---|---|
-| Text-to-audio | format/duration/language → scene → speakers and exact lines → ambience → music → SFX → ending | Write a complete sound-production brief in playback order. |
-| Audio-reference | `@AudioN` role ledger → scene → dialogue → ambience/music/SFX → ending | Bind references by final list order; give each one job. |
-| Image-to-audio | image role → location/time → speakers/events → ambience/music/SFX → ending | Describe sounds causally connected to the image. |
+| Text-to-audio | Duration, language, setting, mic perspective, voice, timed lines, sound bed | Quote only spoken words. |
+| Audio-reference | Assign `@Audio1` through `@Audio6`, then direct dialogue | Match attachment order and Casting approvals. |
+| Image-to-audio | Location and audible action, then dialogue and sound bed | Use one image or audio references. |
+| Picture ADR | Source clip, exact lines, performance cues | Allow pauses and check sync. |
+| Translation and stems | Target language or named stems | Use separate passes. |
 
-PR0TA's current Fal route accepts up to three audio references or one image; the two reference types are mutually exclusive. Query the live schema for current limits.
+Use `[0s:4s]` for timing. Controls and examples are in `pr0ta-audio/reference/seed-audio.md`.
 
-Official source: [ByteDance Seed Audio 1.0](https://seed.bytedance.com/en/seedaudio1_0). PR0TA request fields: `pr0ta-audio/reference/seed-audio.md`.
+[BytePlus Seed Audio 1.5 prompting guide](https://docs.byteplus.com/en/docs/modelark/seed-audio-1-5-prompt-guide)
 
 ## Music
 

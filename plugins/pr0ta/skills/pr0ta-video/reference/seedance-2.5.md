@@ -9,6 +9,7 @@ A model the user named, or the one `models_preferred` resolves, is used as given
 | Need | Route |
 |---|---|
 | 480p, 720p, or 1080p: prompt-only, reference-led, first frame, first/last frame, edit, extend | BytePlus ModelArk, the default: `byteplus/seedance-2.5` or its task route, with `resolution` set (BytePlus ModelArk below) |
+| Lower-cost 480p/720p iterations | ModelArk Flash, covered in `seedance-2.5-prompt-craft.md`. |
 | Native drafts (480p draft, 1080p or 4K finish; use the saved deadline) | `byteplus/seedance-2.5`, `-image-to-video`, `-first-last-frame` (`draft-to-final.md`) |
 | Native 4K generation or draft completion | BytePlus `byteplus/seedance-2.5-{mode}-4k` with per-request approval when pricing is unknown, or fal `bytedance/seedance-2.5/{mode}` / `bytedance/seedance-2.5/us/{mode}` |
 | MuAPI 4K delivery | MuAPI `-4k` generation routes; native draft completion remains 1080p only |
