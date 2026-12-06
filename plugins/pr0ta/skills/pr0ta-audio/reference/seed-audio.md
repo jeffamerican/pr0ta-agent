@@ -14,9 +14,24 @@ comparison and fallback.
 | Translate and dub English or Chinese source speech | `byteplus/seed-audio-1.5/video-translation` | `audio_stem_separate` with the video asset and `options.target_language` |
 | Split a scene mix for post | `byteplus/seed-audio-1.5/stem-separation` | `audio_stem_separate` with the mixed audio asset and optional stem directions |
 
-For translation, ModelArk accepts `options.custom_subtitle` and Fal accepts `options.subtitle_url`.
+For translation, ModelArk accepts `options.custom_subtitle`. Fal and MuAPI accept `options.subtitle_url`.
 Use an SRT when exact translated dialogue and timing are already approved. For machine translation,
 use `options.glossaries` to preserve specific terms. Supply one of these options per job.
+
+## MuAPI routes
+
+Resolve the exact endpoint and quote against the project media before booking
+audio work. Use the same PR0TA tools in the table above.
+
+| Deliverable | MuAPI model | Workflow |
+|---|---|---|
+| One continuous scene cue | `muapi/seed-audio-1.5-text-to-audio` | Set duration and use approved voice references in speaking order. Make separate speech and effects if the editor needs independent levels or timings. |
+| Picture-aligned new performance | `muapi/seed-audio-1.5-video-dubbing` | Supply the lines with performance and timing directions. Compare cadence and cue points to the original picture. |
+| Localized video, take, and subtitles | `muapi/seed-audio-1.5-video-translation` | Start from English or Chinese speech. Check pronunciation, line endings, and subtitle placement before using the localized cut. |
+| Separated tracks from a single mix | `muapi/seed-audio-1.5-stem-separation` | Listen to identify tracks with neutral labels and check bleed and alignment before remixing. |
+
+MuAPI bills separation, dubbing, and translation by input duration. Quote
+scene audio by requested duration. [MuAPI Seed Audio contracts and prices](https://muapi.ai/seed-audio)
 
 ## Prepare and prompt a scene
 

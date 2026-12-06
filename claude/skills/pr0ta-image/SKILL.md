@@ -49,6 +49,11 @@ Use these when the user asks for a capability; they are not a ranking. Confirm e
 
 ## Submission Contract
 
+For a storyboard, altered keyframe, or angle-matched look plate, see
+`pr0ta-hybrid/reference/shot-edits-and-compositing.md` → “Still authoring and
+synthetic shots.” Use FLUX 3.1 for layout, Ideogram 4.6 Edit for masked
+precision, and Fal Nano Banana 2.1 Edit for supported mixed-media context.
+
 Submit with `generation_submit` (or `generation_batch_submit` for up to ten items), then poll with `tasks_get`; parallel submission limits are in `pr0ta-api` → "Rate limits and concurrency".
 
 ```json

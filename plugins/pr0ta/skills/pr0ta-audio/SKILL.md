@@ -41,7 +41,8 @@ Every generation step resolves its model from the platform:
 |---|---|
 | ElevenLabs v4 (`eleven_v4`, `eleven_v4_turbo`) or v3 (`eleven_v3`) | `reference/elevenlabs-v3-audio-tags.md` |
 | Gemini TTS routes (`fal-ai/gemini-3.1-flash-tts`, `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`) | `reference/gemini-tts.md` |
-| Seed Audio 1.5 (`byteplus/seed-audio-1.5/text-to-audio` or `bytedance/seed-audio-1.5/text-to-audio`) | `reference/seed-audio.md` |
+| Seed Audio 1.5 (BytePlus, Fal, or MuAPI scene audio) | `reference/seed-audio.md` |
+| Suno Speech (`muapi/suno-speech`) | `reference/suno-speech.md` |
 | Any other route | its `models_get_defaults` fields |
 
 Prompt grammar per model family (ElevenLabs V4/V3, Gemini TTS, Seed Audio) is in
@@ -63,6 +64,10 @@ Capabilities, for when the user asks for one:
   from a project asset. Use the exact script for picture ADR, a target language
   for translation, or optional track directions for a stem split. See
   `reference/seed-audio.md`.
+- **One-off spoken material:** Use Suno Speech for an audition, incidental
+  announcement, or temp scene. Read an approved line in script mode, or use
+  scene mode when the words can be invented. Use a fixed casting voice for
+  recurring dialogue.
 - **A cloned or designed voice:** `voices_clone` and `voices_design` create
   ElevenLabs voices; use them with an ElevenLabs TTS model.
 

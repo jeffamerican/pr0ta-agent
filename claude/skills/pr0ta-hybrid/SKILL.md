@@ -11,12 +11,9 @@ Read `pr0ta` first for the production hub, then this skill for any shot that sta
 
 **Seedance 2.5 Omni Reference is a first-class hybridization route.** Properly
 prompted, it is fully capable of maintaining actor identities and performances,
-including gestures, camera movement, timing and cuts, and excels across edited
-sequences. Use the source edit as the performance authority and bind appearance
-references to their intended roles. Its native draft workflow is especially useful:
-review the inexpensive draft, then finish the accepted native draft at delivery
-resolution. Do not dismiss reference mode as incapable of preserving performances,
-or replace a successful chosen workflow with another route. Read
+including gestures, camera movement, timing and cuts. Use the source edit for
+performance, and bind each appearance reference to its role. Review the native
+draft before finishing it at delivery resolution. Keep the user's chosen route. Read
 `reference/route-selection.md` → "Sequence-Source Omni Reference".
 
 ## When to Use This Skill
@@ -75,6 +72,8 @@ video, earlier-take continuity as a still, and recorded speech as recorded
 7. **Record the decision.** After a take is approved, call `memory_record_decision` with the plate, matte, and reference asset IDs so later shots reuse the same authorities.
 
 ## Route Selection
+
+See `reference/shot-edits-and-compositing.md` for edited stills, rough composites, and synthetic coverage.
 
 Seedance 2.5 edits are a first-class choice for keeping faces, performance and timing when the prompt locks them. Choose SwitchX when plate pixels must pass through exactly or Seedance attempts failed. Compare `reference/route-selection.md` → "Keep a Performance: Seedance Edit or SwitchX".
 

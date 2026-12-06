@@ -174,10 +174,8 @@ camera across a scene's boards, give every job the same `scene_plan.camera`
 
 Characters in a set are `scene_plan.figures`, never cylinders or spheres. Each
 figure is a posable mannequin: `body` (adult_male, adult_female, teen, child,
-heavy, slim), `height` in meters from the cast, a named `pose` (stand, walk,
-run, sit, sit_ground, crouch, kneel, lean_rail, point, wave, drink, phone,
-throw_windup, throw_release, fight_stance, punch, charge, push, carry, climb,
-lie_back, fall and more; the live schema lists them all), plus `look_at` and
+heavy, slim), `height` in meters from the cast, a named `pose` from the live
+schema, plus `look_at` and
 left or right hand targets in world meters, and `joint_rotations` for fine
 adjustments. Once a cast member has a rigged model (a Meshy `rigged_character`
 GLB), set `character_asset_id` and the same plan poses that model. For video
@@ -189,6 +187,8 @@ re-pose a character by sending its figure again; move a whole figure with
 `object_updates` on its name. Old primitive stand-ins (cylinders, spheres) are
 deleted with `scene_plan.object_removals` by exact name, with their children,
 in the same job that adds the figures; a figure may take a removed name.
+
+For custom props and rigging, see `pr0ta-hybrid/reference/shot-edits-and-compositing.md`.
 
 Most library poses are recorded motion, not hand-set angles (kneel_sit is
 kneeling back on the heels; kneel_both is kneeling tall). When no library pose

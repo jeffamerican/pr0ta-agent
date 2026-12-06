@@ -45,6 +45,10 @@ replace).
 - **Point effects and foley:** short isolated sounds (whooshes, impacts, doors,
   footsteps, UI sounds, ambience loops) placed at cue-sheet hit points. Needs
   precise sound-design language and short durations. Goes on an `sfx` track.
+- **Spoken material with its own bed:** For a self-contained radio spot or
+  other in-world clip, consider Suno Speech with background music enabled.
+  For a sound that the editor must mix independently, generate the speech and
+  bed separately. See `pr0ta-audio` → `reference/suno-speech.md`.
 
 ## Choose the model
 

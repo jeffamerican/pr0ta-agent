@@ -145,6 +145,8 @@ Input orientation does not guarantee output orientation. Always set `aspect_rati
 
 ## Repairs and Enhancement
 
+LTX finishing and Wan Spicy coverage: `pr0ta-hybrid/reference/shot-edits-and-compositing.md`.
+
 Choose the narrowest operation that fixes the defect:
 
 - Continue motion: an extend route (`video_extend_model`).
