@@ -18,7 +18,7 @@ Resolve the model the usual way (`models_preferred` for the shot's modality), th
 }
 ```
 
-BytePlus ModelArk Seedance 2.5 and fal Seedance 2.5 (standard and US) support native 1080p or 4K completion. New fal drafts expire after 14 days. ModelArk drafts created on or after 2026-10-28 02:00 UTC have 14 days; older drafts keep their original deadline. MuAPI documents 1080p-only draft completion within seven days, including its 4K aliases. A direct 4K generation is a separate operation. Always use the saved asset's `draft_expires_at`.
+BytePlus ModelArk Seedance 2.5 and fal Seedance 2.5 (standard and US) support native 1080p or 4K completion. New fal drafts expire after 14 days. ModelArk drafts created on or after 2026-10-28 02:00 UTC have 14 days; older drafts keep their original deadline. MuAPI completes drafts at 1080p or 4K on resolution-selectable routes within seven days. Send the saved draft ID and the requested resolution on the original endpoint. [MuAPI Omni Reference API](https://muapi.ai/playground/seedance-2.5-omni-reference/api) Always use the saved asset's `draft_expires_at`.
 
 For a native 4K finish, submit `{"generator":"video","mode":"finalize_draft","draft_asset_id":"<asset>","resolution":"4k"}`. Keep the original provider/model; PR0TA resolves its saved provider draft state. Fal's opaque `draft_id` is not its queue request ID. Native completion reuses the draft, without an upscale job. 1080p and 4K have separate finish claims and prices; retries of the same resolution join existing work. BytePlus 4K stays available with unknown pricing: the person approves each exact paid request; no zero or guessed price is substituted.
 

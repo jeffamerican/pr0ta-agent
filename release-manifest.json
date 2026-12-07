@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07569-fus",
-  "bundle_sha256": "3c388bb33b00e6f22b21d2d470d5d275625fd50667e06c763c2d3332292ab520",
+  "platform_revision": "pr0ta-platform-07575-zum",
+  "bundle_sha256": "ecbd00c906e097896ebbc3a8e4ea67ff7e4e993ac1ce5975a08353890f6f0a6e",
   "skills": [
     {
       "name": "pr0ta",
@@ -455,11 +455,11 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "5cf75458feaeb6f18d972232d09d6e253953b92e3e1ee4ddf238c4ca31e8469e",
+      "content_sha256": "fd1c34a86c7ff8b5b7f9abc12e17d266e0a69229f3687405bd81c08594423c69",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "eb9ee61434427e329bebd0cb61aa678a143c851a66b0ef546e14ef95226ba04b"
+          "sha256": "4e81c56cbc6f3633f6c3b7ceedeb453fcd6e5639fc30e74d27a87cd9ad0b5dec"
         },
         {
           "path": "reference/cadence-repair.md",
@@ -467,7 +467,7 @@
         },
         {
           "path": "reference/draft-to-final.md",
-          "sha256": "1e5a8f06ef3767bca8684024246e53a1166a7ad0dfb6c2530380a1e7537a0f28"
+          "sha256": "786a268401bcb5a1a2626658ec4227c703ff9d6b91ba36b749108f6fe8f2f9a1"
         },
         {
           "path": "reference/flux-3.md",
@@ -527,7 +527,7 @@
         },
         {
           "path": "reference/seedance-2.5.md",
-          "sha256": "943e548fe1c2ece92923b8d6cf120ca7f88e11a2b616f9a03f062502f46aa538"
+          "sha256": "e8c22d8f5d30f7d81abd191d689664133fbf220cbbaf5833de443a06e5cc6c1f"
         },
         {
           "path": "reference/seedance-global-storyboard.md",
