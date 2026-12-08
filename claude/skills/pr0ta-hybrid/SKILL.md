@@ -77,6 +77,8 @@ See `reference/shot-edits-and-compositing.md` for edited stills, rough composite
 
 Seedance 2.5 edits are a first-class choice for keeping faces, performance and timing when the prompt locks them. Choose SwitchX when plate pixels must pass through exactly or Seedance attempts failed. Compare `reference/route-selection.md` → "Keep a Performance: Seedance Edit or SwitchX".
 
+In Hybrid Shot Studio's **Video edit** menu, HappyWan is a lower-cost option for plate-guided drafts. Use 480p to check the foreground performance and the photographic look before finishing at 1080p. HappyWan redraws the source at its original duration and bills both source and output seconds. Compare the take against the original for timing, faces, edges and sound. See `pr0ta-video/reference/happywan.md`.
+
 For edited-sequence reconstruction, Omni Reference with a clear source-performance
 contract and native drafts is also a first-class choice; it does not require
 per-shot mattes or a dedicated edit operation.
@@ -144,6 +146,22 @@ Matte from a plate:
 ```
 
 `parameters.model` is BiRefNet's own model enum (`Matting` for hair and soft edges), not an endpoint id; `output_mask` defaults on. Feed `matte_asset_id` to SwitchX as `alpha_asset_id` with `alpha_mode: "custom"`. SAM 3 returns a segmented video with the mask applied, not a matte; use it to find and track objects, then derive the matte with BiRefNet or a keyframe. Read `reference/matte-and-alpha.md` for timing rules and edge hygiene.
+
+## Nano Banana 3 for Hybrid Production
+
+In Hybrid Shot Studio, choose **Plate edit** to carry an approved
+photographic look onto a wider structure guide, or **Inpaint** to correct a
+painted region of a plate. **Still from footage** uses the foreground clip as
+context for a new still. **Layers, cutouts & maps** prepares a photographic
+plate for compositing, including a reconstructed background, transparent
+foregrounds, and depth or normal passes. Review and approve the still outputs
+before using them as references in a video pass.
+
+Keep geometry, appearance, and performance authorities explicit. Start with a
+matched frame, draw a mask for localized repairs, and compare the accepted
+still with the source plate at full size. Use the video routes in Route Selection for a
+moving composite that carries the original performance. See
+`pr0ta-image/reference/nano-banana-3.md` for contracts and recipes.
 
 ## Reference Plate Authoring
 

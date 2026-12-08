@@ -8,7 +8,7 @@ asset and exact controls. Editor availability can differ by platform version.
 |---|---|---|
 | A keeper shot and a precise visual change | Carry a color, wardrobe, prop, or look change through the shot | LTX 2.5 Shot Edit |
 | A moving rough composite with the foreground, background, and camera already placed | Unify lighting, edges, reflections and contact shadows | LTX 2.5 Compositing |
-| One source frame, a layout sketch, or approved appearance references | Author a still to review before spending on a video pass | FLUX 3.1, Ideogram 4.6 Edit, or Fal Nano Banana 2.1 Edit |
+| One source frame, a layout sketch, or approved appearance references | Author a still to review before spending on a video pass | FLUX 3.1, Ideogram 4.6 Edit, or Fal Nano Banana 3 Edit |
 | A horizontal cut approved for social adaptation | Reframe to a new vertical take with optional styled captions | VEED Reframe |
 | A new synthetic shot that needs bolder motion and contrast | Generate with text, an opening frame, or role-bound references | MuAPI Wan 3.0 Spicy, if that exact workflow is available |
 
@@ -48,6 +48,14 @@ the 185-frame limit is more restrictive than the 20-second limit.
 
 ## Still authoring and synthetic shots
 
+Use [Nano Banana 3](../../pr0ta-image/reference/nano-banana-3.md) for
+footage-guided look stills, masked plate corrections, clean backgrounds, and
+transparent foreground inserts. Start with an extracted source frame for
+precise alignment. Give a rendered structure pass framing and geometry
+authority and a photographic plate appearance authority. For layer
+decomposition, inspect contact shadows, occlusion edges, and newly revealed
+backgrounds before recompositing.
+
 - Use FLUX 3.1 layout regions for previs, storyboard frames, key art, or look
   plates when placements matter. Label objects and refer to the labels in the
   prompt. Use the source and target regions for a move and the source region
@@ -59,7 +67,7 @@ the 185-frame limit is more restrictive than the 20-second limit.
   for seams and shadows when drawing it. Supply a matching-size mask with black
   for the edit and white for preservation. With a mask, attach up to three
   extra references. Review the protected area as well as the repair.
-- Use Fal Nano Banana 2.1 Edit when a short source clip or design PDF supplies
+- Use Fal Nano Banana 3 Edit when a short source clip or design PDF supplies
   useful visual context for key art, where that input is exposed. Check visible
   details against the source and leave the background plate matched to the
   source lens and perspective.

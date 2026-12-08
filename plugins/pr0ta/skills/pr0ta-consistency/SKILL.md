@@ -89,7 +89,7 @@ When a recurring subject has no approved reference, or lacks an angle a resource
    If `model_id` is null, choose with `models_list(modality: ...)` and tell the user which model you chose and why. Read the model's notes in `pr0ta-image` and `pr0ta-prompting` before writing the prompt.
 2. **Write the brief from Prep.** `casting_character_sheet_prompt_resolve` builds the app's sheet brief for a cast member (the full-body character sheet, or `preset: "face_turnaround"` / `"outfit_sheet"` for the face and outfit sheets); `casting_descriptive_prompt_generate` turns an approved portrait into a reusable description.
 3. **Fan out and pick.** Generate four to six takes of each reference; the references set the ceiling for every shot that uses them. Results are candidates until the user approves one.
-4. **Use real references when they exist.** Actor headshots, product photos, and location scouts upload as project assets (`pr0ta-image` → uploads) and are used like generated references.
+4. **Use real references when they exist.** For Nano Banana 3 Edit, pair the last approved take with an approved identity reference and assign them separate roles. Compare successive results against the original identity anchor. Actor headshots, product photos, and location scouts upload as project assets (`pr0ta-image` → uploads) and are used like generated references.
 5. **Label the approved reference** so bundles and Prep find it (next section), and save it back through the Prep page's save tool (`cast_list_save`, `department_heads_save`, `update_set_references`) when the user approves it.
 
 ### Label Approved References

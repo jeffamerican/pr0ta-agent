@@ -37,6 +37,7 @@ REST equivalents: `GET /api/v2/models/preferred?modality=...`, `GET /api/v2/mode
 Use these when the user asks for a capability; they are not a ranking. Confirm each against `models_get_defaults`.
 
 - **GPT Image 2.5 (Sunburst and Flare, text-to-image and edit):** `quality` accepts `auto`, `low`, `medium`, `high`, `xhigh`, `max`; the highest level requires the literal `max` (the Fal default is `high`). Edit routes take up to 16 reference images and an optional `mask_url`; Flare is the faster variant. GPT Image 2 is a separate route: do not send it `xhigh` or `max`. Read `pr0ta-prompting/reference/gpt-image-25.md`.
+- **Nano Banana 3:** See [Nano Banana 3](reference/nano-banana-3.md) for 1K–8K stills, masked edits, native alpha, mixed-media context, layered SVG, registered PNG layers, object cutouts, perception maps, and upsampling.
 - **Nano Banana 2 and Nano Banana 2 Edit:** output size follows the `resolution` field (`0.5K`, `1K`, `2K`, `4K`; `1K` when omitted, which gives about 768 px on the short side, such as 768×1376 at 9:16). `aspect_ratio` accepts `auto` plus fourteen ratios including 21:9, 4:5, and the extreme 4:1, 1:4, 8:1, 1:8. Up to 4 images per call, optional web search, `safety_tolerance` 1–6.
 - **Midjourney V7, V8, Niji 7:** one optional `image_url`; each run returns four registered variants in `result.urls` (`result.download_url` is the first). Controls: `stylize` (0–1000), `chaos` (0–100), `weird` (0–3000), `negative_prompt`, `seed`. Niji 7 targets anime and manga.
 - **Reve 2.1:** 4096-pixel native detail and layout-aware text for posters, packaging, and infographics. Remix takes 1–8 references addressed as `<frame>N</frame>`.
@@ -52,7 +53,7 @@ Use these when the user asks for a capability; they are not a ranking. Confirm e
 For a storyboard, altered keyframe, or angle-matched look plate, see
 `pr0ta-hybrid/reference/shot-edits-and-compositing.md` → “Still authoring and
 synthetic shots.” Use FLUX 3.1 for layout, Ideogram 4.6 Edit for masked
-precision, and Fal Nano Banana 2.1 Edit for supported mixed-media context.
+precision, and Nano Banana 3 Edit for masked or mixed-media plate work.
 
 Submit with `generation_submit` (or `generation_batch_submit` for up to ten items), then poll with `tasks_get`; parallel submission limits are in `pr0ta-api` → "Rate limits and concurrency".
 

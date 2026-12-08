@@ -12,6 +12,15 @@ Use this reference whenever the selected model belongs to one of the curated fam
 
 ## Video Models
 
+### HappyWan
+
+Read `pr0ta-video/reference/happywan.md` for routes and billing. For long clips,
+describe the opening action, the sequence of visible beats, sound tied to an
+action, and the last frame. Say `Image 1`, `Video 1`, and `Audio 1` for ordered
+references. In edit and extend the source is `Video 1`; the first extra video is
+`Video 2`. For source edits, name the visible change and which motion, timing,
+camera and sound should carry through.
+
 ### Seedance 2.0
 
 Deep reference for Omni/reference work: `pr0ta-video/reference/seedance-omni.md`.
@@ -181,6 +190,18 @@ Deep reference: `pr0ta-video/reference/grok-imagine-video-1.5.md`.
 | R2V | zero-based `<IMAGE_N>` role tags → chronological action → camera → sound → end state | Tag 1–7 images as `<IMAGE_0>`, `<IMAGE_1>` in final array order. |
 
 ## Image Models
+
+### Nano Banana 3
+
+Read `pr0ta-image/reference/nano-banana-3.md` for the route contracts. For a new
+still, name the subject, framing, lens, light, and exact copy. For an edit, name
+Image 1 as the base, assign each additional reference a single role, describe
+one target change, and state which visible qualities must carry through. For
+a footage-guided still, name the action or moment, requested point of view,
+and appearance reference. For layers, order the desired pieces from clean
+background to foreground. For a product or cast series, keep the approved
+identity image and compare the changed takes against it.
+
 
 ### GPT Image 2.5
 

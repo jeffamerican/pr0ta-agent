@@ -48,6 +48,7 @@ Use these only when the user asks for the capability; they are not a ranking.
 - **Scripted camera trajectory from one image:** `minimax/h3-max/multi-angle/image-to-video` follows 2–12 camera keyframes (normalized time, azimuth, elevation, distance) around a frozen or animated scene.
 - **Images pinned to exact frame positions:** FLUX 3 keyframes (1–10 images on a 24 fps timeline); FLUX 3 also has a Draft→Enhance lifecycle.
 - **Single takes up to 30 seconds:** Seedance 2.5 routes (4–30 s) and Wan 3.0 / Prime (2–30 s).
+- **HappyWan audiovisual drafts and longer takes:** Fal offers 2–45 seconds, 480p–1080p, optional audio, first or last frames, mixed references, source-length edits and new-segment extension. Seedance 2.5 stays first in the pins. Quote input video as well as output on reference, edit and extend. See [HappyWan](reference/happywan.md).
 - **Lower-cost 480p/720p iterations:** use Seedance 2.5 Flash on ModelArk. See `reference/seedance-2.5-prompt-craft.md` for reference and delivery choices.
 - **Audio owns the timing:** LTX 2.5 audio-to-video builds picture around a required source track; lip-sync routes animate a still or clip to finished dialogue.
 - **Performance transfer from a driving video:** motion-control routes; read `reference/motion-transfer.md`.

@@ -140,6 +140,7 @@ Optional fields: `width`, `height`, `image_size`, `num_images`, `format`, `negat
 **Image format:** Accepted values: `png`, `jpeg`, `jpg`, `webp`. The value `jpg` is normalized to `jpeg`. Unsupported formats return `400`. Some models (Nano Banana 2) may output PNG regardless of the requested format; accept whatever format the asset comes back as.
 
 **Image resolution constraints by model:**
+- **Nano Banana 3 (Fal)** -- `txt_to_img` for the base route and `edit_img` for stills from footage, layers, cutouts, maps, and SVG. Its Edit endpoint also supports `img_to_img` and `ref_to_img`. Use `video_asset_id` or `video_url` for footage context, and `mask_url` for an Edit mask. The route table and output refs are in `pr0ta-image/reference/nano-banana-3.md`.
 - **Nano Banana 2 Edit** -- Supports resolutions `0.5K`, `1K`, `2K`, and `4K`; aspect ratios `auto`, `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16`, `4:1`, `1:4`, `8:1`, and `1:8`. Unsupported values such as `2:1` are rejected before submission.
 - **GPT Image 1.5** -- Ignores `image_size` via the API and always outputs 1024x1024.
 - Other models -- Check `GET /api/v2/models` for supported dimensions.
@@ -243,6 +244,10 @@ Optional fields: `duration`, `aspect_ratio`, `refs_strength`, `end_image_asset_i
 ### Video Extension Request
 
 Use video extension when the user wants a generated continuation of an existing clip, not a still-frame hold. The unified route accepts `mode: "extend_video"` or `mode: "video_extend"` and routes to the video-extension manager.
+
+Fal HappyWan Extend returns the newly generated segment. Quote the source and
+any extra video references as well as the desired output duration. See
+`pr0ta-video/reference/happywan.md` for the five routes and timing rules.
 
 ```json
 {
