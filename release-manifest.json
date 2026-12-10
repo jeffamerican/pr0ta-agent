@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "skills_version": "6.24.18",
-  "released_at": "2026-12-08",
-  "source_revision": "v6.24.18",
-  "minimum_platform_version": "1.29.85",
+  "skills_version": "6.24.19",
+  "released_at": "2026-12-09",
+  "source_revision": "v6.24.19",
+  "minimum_platform_version": "1.29.90",
   "distribution_repository": "https://github.com/jeffamerican/pr0ta-agent",
   "mcp_endpoint": "https://app.pr0ta.com/api/mcp/mcp",
   "documentation_url": "https://www.protafilmmaker.com/downloads/skills/",
@@ -12,17 +12,17 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07595-baz",
-  "bundle_sha256": "809792f4b35d6657a6dd8dfee0822b3aedd9f4a5648e58c9f0ade8e5ef627319",
+  "platform_revision": "pr0ta-platform-07633-toj",
+  "bundle_sha256": "2495543189505e71d3a923de6ec2cc62a683bdf7095dd20d6f75ab7aea2065e8",
   "skills": [
     {
       "name": "pr0ta",
       "description": "PR0TA (ProtaFilm|maker, app.pr0ta.com) orchestration hub for AI film and video production: script to screen, from logline and screenplay through breakdown, casting, shot lists and storyboards to image, video, voice and music generation, editing and export. Read first for any PR0TA production, then load the one companion skill for the next step.",
-      "content_sha256": "cb4351d7b88c4e0b237ce3dca3e9a1ae5b66daa84de33c5b9e72b038c0fb316f",
+      "content_sha256": "f23f084c5e0372b45fb168bbdb333ed3d5763c8a006cdc6f0a8c32183319d147",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "4efd2481251b6408ef8e664f0ebf2c281708b54bd1f267c9eb8860bdb11bd8bf"
+          "sha256": "43b7482cdce7b56a894d6143ebc75e7f665e039521aa0e1c7cd12c6a9a90ef06"
         }
       ]
     },
@@ -220,7 +220,7 @@
     {
       "name": "pr0ta-editorial",
       "description": "PR0TA editorial discipline: story spine, the five-pass rewrite loop, beat-keyed cutting, kill-your-darlings, self-critique, the seven-criteria ship gate, vertical and social cuts (9:16 reframing, the hook, captions for sound-off, safe zones, 15-60 s ad pacing, cutdowns with their own spine), client review fixes, render verification, and asset curation. Read before an edit pass, a recut, a review fix, a final export, or calling a cut done.",
-      "content_sha256": "78f637c09882cb1894248059b5e8e00234074482a6d62f7412a60f1b2ca838b1",
+      "content_sha256": "a47456e9f8ca5b0c3547952131801a752da6725c1458c8e92edb6ed030ee710b",
       "documents": [
         {
           "path": "SKILL.md",
@@ -232,7 +232,7 @@
         },
         {
           "path": "reference/verification-protocol.md",
-          "sha256": "2639bf399cf160daf4d17e888eb7f547fa9ecce786b9bb10d18601bccbb9e18f"
+          "sha256": "903a0bbb0f777724c50dcfcd79b39dad9433be2fccac47aa4ff239e2fd16d86b"
         },
         {
           "path": "reference/vertical-and-cutdowns.md",
@@ -243,11 +243,11 @@
     {
       "name": "pr0ta-hybrid",
       "description": "PR0TA hybrid production: keep real live-action footage or a 3D world and regenerate the rest. Background replacement, set extension, sky and time-of-day swaps, and relighting of plates with Seedance 2.5 edits that keep the actors' performances or with Beeble SwitchX; green screen and mattes (BiRefNet, alpha); angle-matched reference plates; Marble 3D worlds, scans, and camera takes as structure; Hybrid Studio shots and edited hybrid sequences in Post. Read when a shot starts from a plate, footage, a matte, or a world.",
-      "content_sha256": "bac1adb08aa6e6d56646c440826bbbd674e578ea9559431713d8b6b0b4ab770c",
+      "content_sha256": "85beda7a91bc2fc67655ee50385fb0576160d10da5898a29a8a22ef5925d55be",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "14e79d03474cbb20b12c0559b1cbd8cd087d7f79c012ebef12f370461824d18b"
+          "sha256": "5579463b9428e931aa67b058130f5b56525429c37deb076e6017e2473f552b47"
         },
         {
           "path": "reference/camera-solving.md",
@@ -255,7 +255,7 @@
         },
         {
           "path": "reference/hybrid-reference-checks.md",
-          "sha256": "6f5f934b639bfc2cc6d6204f8d52880e5d72fb02c059f6999b676d290bab88d7"
+          "sha256": "f4afd4a875618b7893d2bc0a8d4c7951cc3c9895ca06c93c69cf62bc9ae0f010"
         },
         {
           "path": "reference/hybrid-sequences.md",
@@ -298,7 +298,7 @@
     {
       "name": "pr0ta-image",
       "description": "PR0TA image generation and editing: key frames, reference stills, character sheets (face turnaround, outfit, full-body), posters, title cards and flash cards, storyboard frames, product and location stills, prompt edits, inpaint and outpaint, background removal, relighting, upscale and restoration, image uploads, fan-out for hard text shots, and real, scannable QR codes with a scan check. Read when generating, editing, uploading, or choosing image models.",
-      "content_sha256": "ee7885aaf80072f65d6df2cde55c8ee87fad99329339af24cf56426e9f736898",
+      "content_sha256": "f5fd2f44e4ba2c8e9a6c1f6dd15588d3532d5f877a928cd1e1ee379423d4917b",
       "documents": [
         {
           "path": "SKILL.md",
@@ -306,7 +306,7 @@
         },
         {
           "path": "reference/nano-banana-3.md",
-          "sha256": "f8302832b2b73b2ea6ce10909bd224b854ae1c82ab7dfc7f90bda531668cc866"
+          "sha256": "134340730f406bf1c9b9cf2ea835f230d9f6f9631556e78cb1f319e2b94ab23e"
         },
         {
           "path": "reference/qr-codes.md",
@@ -378,11 +378,11 @@
     {
       "name": "pr0ta-prompting",
       "description": "PR0TA prompt writing for image, video, speech, music, 3D world, and humanoid motion generation: self-contained prompts, prompt bibles, reference binding and token syntax per model, camera and lighting language, on-screen text and title cards, key frames for image-to-video, video edit/extend prompts, storyboard prompts, negative-phrasing fixes, anti-patterns, and multi-shot consistency. Read before writing any generation prompt.",
-      "content_sha256": "a77675c5fc0ab15b89f3b4aa08eb6e10e5809a3292945554e3a44df556ba2599",
+      "content_sha256": "90156bdfd18852efb38e06e3cda3a287151cd60824e5e0947e0e5c40d5ed5a7b",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "8d8bacccc8f71e423c746f0692f1337b316be2b2ac8de3c6b6fcb212e7e230ad"
+          "sha256": "e08a7abd72a7efc3bcd1be7659d1451c461dd951c430a14c81030efa6e2daafc"
         },
         {
           "path": "reference/anti-patterns.md",
@@ -401,8 +401,12 @@
           "sha256": "1be87d0d2e73769f6e0328a39dcbf2ff8ddb2d0d4efff27a25b318921ad68e4c"
         },
         {
+          "path": "reference/meshy-v7.md",
+          "sha256": "18e8d286154b89709e4265a2d5c0d84f74b2e67c5121951f5aad2e5c2ddd82b8"
+        },
+        {
           "path": "reference/model-modality-guides.md",
-          "sha256": "44fe50521abfb87e076384f614e999d373664965b61d4fbee307720342412d56"
+          "sha256": "104eebb1c5e9ea93a5d8bb2f4ac5285b215fa0413528023946063397c0e24ef3"
         },
         {
           "path": "reference/motion-prompting.md",
@@ -459,11 +463,11 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "72c5e43444b3ef6364356fcb58dce2ecfdb742df3dc3b7723e8457b213cba8c3",
+      "content_sha256": "69594d93007f3f8968fcdccdd2c7e59dd86f8a3d7b6d3bda27a7e32ffa2bd1c6",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "cfb6cbbd667063833b17a0e4471036de1795a01a30b4345c873e22e5f4f0e5c8"
+          "sha256": "5502bc4e6c03d2089df8ff0a9aec4172a7c48b33ef13ea8bffd456d05b54fdf2"
         },
         {
           "path": "reference/cadence-repair.md",
@@ -479,7 +483,7 @@
         },
         {
           "path": "reference/gemini-omni-flash-1.1.md",
-          "sha256": "6d3e44d1cadd8cbb7eca6db3145612c04b4f971468e4ee0c3121cb4380e6425b"
+          "sha256": "c4078bd0da5a777c42ce54b069cdb1903d07dcd7d08bb50ef6459721d4ec383e"
         },
         {
           "path": "reference/generative-typography.md",
@@ -491,7 +495,7 @@
         },
         {
           "path": "reference/hailuo-h3.md",
-          "sha256": "7dd8496c16a6f64c11a870255e14086169916b1a3e76c3b5d506a4909dbbf749"
+          "sha256": "e43cca1ceec0e01b41c5b66164696a577716b4c17d6408fa0b38b8a74bad9be5"
         },
         {
           "path": "reference/happywan.md",
@@ -499,7 +503,7 @@
         },
         {
           "path": "reference/kling-prompting.md",
-          "sha256": "361c6b50e010b9b3269c2219c9619779ee41a693018c6205f006deea65b0b457"
+          "sha256": "1481a013a9f68898d495ff0cd0fb7dee1e4f29523635fc4adcfcec4a3fc23449"
         },
         {
           "path": "reference/ltx-2.5.md",
@@ -512,6 +516,10 @@
         {
           "path": "reference/native-audio.md",
           "sha256": "3e080c277e14bfd82324421e44ab620d1398a26caeda1f8b6a51332300e7b4d4"
+        },
+        {
+          "path": "reference/photographed-plate-case.md",
+          "sha256": "620daae7ac7276c963e7cd1d5ca9d58a396de311de31d51f96070a0114171fa9"
         },
         {
           "path": "reference/provider-recovery.md",
@@ -535,11 +543,11 @@
         },
         {
           "path": "reference/seedance-2.5.md",
-          "sha256": "e8c22d8f5d30f7d81abd191d689664133fbf220cbbaf5833de443a06e5cc6c1f"
+          "sha256": "105b111bd778108a42fb3cdfafcb659d898d34ea044b51cf87da313b6c51e571"
         },
         {
           "path": "reference/seedance-global-storyboard.md",
-          "sha256": "deddd17b2038283ec65bfcbe4a834b842c2f4038948962a3e7238bd82408d671"
+          "sha256": "96d231f246b974ab905d14321f32a093e3aaa231128ea6b388c4d996ad0f5680"
         },
         {
           "path": "reference/seedance-omni.md",

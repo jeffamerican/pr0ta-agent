@@ -39,7 +39,21 @@ Kling O3 Pro (via the FAL.ai endpoint) uses a specific prompting system built ar
 
 ### Native 4K Video-to-Video Routes
 
-Use `fal-ai/kling-video/o3/4k/video-to-video/edit` for “change one thing, keep the shot” and `fal-ai/kling-video/o3/4k/video-to-video/reference` for controlled style, character, or object integration. Both require `prompt` and `video_url`, bind the source as `@Video1`, accept `@ImageN` image references and `@ElementN` bundles, and optionally preserve source audio with `keep_audio`.
+Kling O3 has two native 4K source-video routes.
+`fal-ai/kling-video/o3/4k/video-to-video/edit` applies a requested change.
+`fal-ai/kling-video/o3/4k/video-to-video/reference` lets bound references guide
+the result. Both require `prompt` and `video_url`, bind the source as `@Video1`,
+accept `@ImageN` image references and `@ElementN` bundles, and optionally
+preserve source audio with `keep_audio`.
+
+For a localized set change behind photographed action, start the comparison
+with `fal-ai/kling-video/o3/4k/video-to-video/reference`. Send the verified original
+as `video_url` (PR0TA `video_asset_id` for a stored asset). An approved set still
+can be sent as one of the ordered `image_urls` (PR0TA
+`reference_image_asset_ids`) and bound as `@Image1`. State what the still owns,
+such as wall color, and tell Kling to carry expression, overlap, defocus and
+timing from `@Video1`. Evaluate the sibling `/edit` independently if considered.
+See the [Fal 4K Video-to-Video Reference contract](https://fal.ai/models/fal-ai/kling-video/o3/4k/video-to-video/reference/api).
 
 The source must be MP4/MOV, 3–15 seconds, 720–3840 pixels, and at most 200 MB. Elements plus `image_urls` may total at most four. Reference exposes `duration` 3–15 and `aspect_ratio` `auto`, `16:9`, `9:16`, or `1:1`; Edit follows the source and does not expose those fields. Always obtain the user's explicit approval of the shown estimate before submitting this premium operation.
 

@@ -87,6 +87,20 @@ done
 
 For a narration fix, also transcribe the exported file's audio, not only the source narration asset.
 
+## Photographed-plate edits
+
+Compare the edit with unmodified v1 using the same display transform and
+matched source timecodes. At delivery scale, watch the moving silhouette
+across the cut and inspect an interior patch of fabric across the same
+frames. Record changes to edge halos, invented texture, focus, switch
+brightness, skin and curtains separately. Check the returned raster, frame
+count, cadence, source timecode and the timing of photographed actions.
+
+Log the exact model route, elapsed time including queueing, estimated and
+settled cost, retries and the director's preference alongside technical QC.
+A documented example lives in
+[`pr0ta-video/reference/photographed-plate-case.md`](../../pr0ta-video/reference/photographed-plate-case.md).
+
 ## The Gate
 
 This is a gate, not a checklist to wave through. If any step fails: identify the issue in the timeline, fix it (swap, retime, regenerate, remix), re-render, and rerun the full protocol on the new render. Do not surface a failed render with caveats ("a small issue at 2:15 but otherwise fine"). The user never sees a render that has not passed QC.

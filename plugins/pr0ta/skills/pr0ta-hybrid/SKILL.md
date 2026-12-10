@@ -192,7 +192,7 @@ Free; the result is a new asset and the source is untouched. Limits: 60 s, 4096Ã
 
 ## Pricing
 
-Prices change independently of this skill. For price-sensitive choices, query `models_list`, then `GET /api/crew/model_pricing?model_id={model_id}` for each exact candidate and requested output configuration. Do not infer live cost from this document. SwitchX bills each Beeble job in 30-frame blocks, rounded up per job (a chunked plate rounds up per chunk), at the resolution PR0TA sends (720 whenever the plate renders at 720 or less anyway); 720p costs a third of 1080p, and a still is one block. The quote reads the plate's length, frame rate and size (with a one-block-per-job margin until the worker counts the frames), so quote with the real `video_asset_id`, and explore at 720 before a 1080 final. A failed job is not charged, but a rejected upload still consumes preparation time, so probe plates before submitting.
+Use `models_list` and `GET /api/crew/model_pricing?model_id={model_id}` to quote each exact route and output configuration. SwitchX rounds each job or chunk up to a 30-frame block. A still is one block. Plates at 720p or below use the 720p price, one-third of 1080p. Quote the real `video_asset_id` so the estimate uses its length, size and frame rate, including one extra block per job until the worker counts frames. Test at 720p before a 1080p final. Failed jobs are uncharged. Probe plates before submitting.
 
 ## QC Gate
 
@@ -202,9 +202,7 @@ Before an output enters the timeline:
 - Contact shadows and reflections agree with the new light direction in the reference.
 - Camera motion in the regenerated region agrees with the kept region; look for sliding backgrounds on pans. On a generative edit, compare the whole returned camera move with the source before calling it preserved.
 - Check source timing and dimensions. For cadence repair, see `pr0ta-video` â†’ "Automatic QC of Every Take".
-- Before joining clips or generating a source-guided continuation, establish where they correspond: word-timed transcripts (clips are indexed automatically, a joined render with `transcription_start`; `pr0ta-audio`), `audio_align` over several speech windows for offset and drift, repeated or missing words at the join, then action and camera in pictures (`video_chunks_assemble` measures and joins a chunked take this way). Transcript timing is approximate; regenerated audio leaves `audio_align` inconclusive, which is an answer, not a pass.
-- Restoring the original soundtrack and matching it back to itself verifies audio placement only. Check visible mouth closures, gesture landmarks and internal cuts against source pictures at mapped times; report audio alignment and picture/sound synchronization separately. Leave mouth sync unverified when evidence is insufficient.
-- Inspect actor lighting separately from the environment. Bright hair, warm colour or leaf shadows on a wall do not establish hard sunlight on faces or clothing. State persistent lighting requirements in relevant beats and verify them at the opening, transitions, close views and ending; repetition is useful direction, not proof of adherence.
+- Use `reference/hybrid-reference-checks.md` to map source/take timing and check actor lighting.
 
 On a failed check, compare with the source and disclose the finding before proposing
 the next action. Keep flagged video and its findings for the user's decision; do

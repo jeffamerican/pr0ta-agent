@@ -4,7 +4,7 @@ Use this reference when the resolved model is a Seedance 2.5 route: the BytePlus
 
 ## Provider Choice
 
-A model the user named, or the one `models_preferred` resolves, is used as given. When you choose the Seedance 2.5 route yourself, choose by what the shot needs:
+Use the named or resolved model. Otherwise select the Seedance 2.5 route for the shot:
 
 | Need | Route |
 |---|---|

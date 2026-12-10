@@ -89,3 +89,9 @@ For requested changes, pair the observed source deficiency with its visible
 target, then scope preservation around it: `route-selection.md` → “Explicit
 source-to-target changes”. Clear wording directs the model; it does not prove
 the delivered effect.
+
+## Source timing, synchronization and lighting
+
+- Before joining clips or generating a source-guided continuation, establish where they correspond: word-timed transcripts (clips are indexed automatically, a joined render with `transcription_start`; `pr0ta-audio`), `audio_align` over several speech windows for offset and drift, repeated or missing words at the join, then action and camera in pictures (`video_chunks_assemble` measures and joins a chunked take this way). Transcript timing is approximate; regenerated audio leaves `audio_align` inconclusive, which is an answer, not a pass.
+- Restoring the original soundtrack and matching it back to itself verifies audio placement only. Check visible mouth closures, gesture landmarks and internal cuts against source pictures at mapped times; report audio alignment and picture/sound synchronization separately. Leave mouth sync unverified when evidence is insufficient.
+- Inspect actor lighting separately from the environment. Bright hair, warm colour or leaf shadows on a wall do not establish hard sunlight on faces or clothing. State persistent lighting requirements in relevant beats and verify them at the opening, transitions, close views and ending; repetition is useful direction, not proof of adherence.

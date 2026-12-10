@@ -39,6 +39,22 @@ Use the platform's modality defaults or the user's explicit model. Kling 4 super
 
 REST equivalents: `GET /api/v2/models/preferred?modality=...`, `GET /api/v2/models`, and `GET /api/crew/model_defaults?model_id={model_id}`.
 
+### Photographed plates
+
+Use `video_to_video_model` when the photographed action and timing must carry
+through a small set change. An approved still supplies appearance guidance. The
+verified, display-transformed camera clip supplies the performance. For a
+restrained background edit, compare Kling O3 4K Video-to-Video Reference first
+and Gemini Omni Flash 1.1 Edit as a lower-cost candidate. Read their route
+references below, check the project's model settings and live quotes, and get
+the usual approval for paid jobs. A named provider or a requirement to finish a
+saved 480p draft on its native 4K route takes precedence. If the chosen test
+route cannot finish its draft at UHD, budget a separate UHD render and compare
+it against the original again.
+
+Use `reference_to_video_model` for new performances and storyboard shots.
+See both routes in `reference/photographed-plate-case.md`.
+
 ### Capability Facts
 
 Use these only when the user asks for the capability; they are not a ranking.
@@ -139,7 +155,7 @@ Input orientation does not guarantee output orientation. Always set `aspect_rati
 - **Character references:** for each character in frame send the face sheet, the portrait and the outfit sheet as separate references, plus the full-body sheet in wide shots when the route has slots; on a tight budget the body sheet goes first, then the portrait, never the face sheet. Name each one's job in the prompt and describe the scene's own setting and light (`pr0ta-consistency` → "Face and Outfit Sheets").
 - **Shots within a scene:** generate a scene's shots in order and chain them. When the resolved model accepts reference videos (check `models_get_defaults` or `reference/video-reference-field-matrix.md`), pass the previous shot's circled take from the same scene as a continuity reference video, and say in the prompt what it carries (wardrobe, props, lighting, screen direction, where the characters stand) and that it is not footage to repeat. Wait for that take before submitting the next shot. Do not chain across a scene boundary; a new scene starts from its own references, so separate scenes can render in parallel.
 - **Storyboard chunks:** the Queue's sequence items render on Seedance 2.5 via BytePlus ModelArk by default (30 s per chunk, plain-language references). A chunk stays on Seedance 2.0 VIP Omni (15 s) when its shots agree on it, when the project has Seedance Characters, or when its own finalized prompt uses positional `@image` tokens; plain MuAPI Seedance 2.5 shots chunk on ModelArk at their route's resolution, intl/spicy/4K shots on MuAPI. For the Seedance 2.0 chunks: one approved global visual bible plus one chronological sheet per chunk. Use `storyboard_chunks_list`, `storyboard_reference_sheet_generate`, `tasks_get`, and `storyboard_reference_sheets_list`, and select an approved sheet before dispatch. Read `reference/seedance-global-storyboard.md`.
-- **Long generations over piece by piece:** a scene's run of shots renders as one multi-shot generation (Seedance 2.5 up to 30 s in one generation; the Queue's sequence item) wherever the model allows: continuity across the cuts is better, and short shots do not hit per-shot minimums. A longer scene or continuous shot continues in the next generation, submitted once the previous take returns, with that take as its continuity reference video, not in small fragments; an ending still carries appearance, not motion. Queue sequence items attach the previous take themselves, so add no continuity video of your own; on a direct submission pass a short tail of it, within the route's reference-video limits (check `models_get_defaults`), cut with `assets_trim`. Fix afterwards, not by pre-splitting: trim the long take, replace one weak shot with a patch render (it takes the footage before it as its continuity reference: the Queue attaches the previous shot's take, or trim the sequence take to just before the shot and pass it in `reference_video_asset_ids`), or inpaint/edit a region. Split only when a shot needs a different model. A sequence item's references come from its shots (approved first frames, the shot list's cast); to set its exact packet (e.g. drop an off-screen character's portrait), send `sequence_reference_asset_ids` in order to `production_queue_asset_update`: it replaces the packet, while `reference_image_asset_ids` only adds.
+- **Long generations:** See `reference/seedance-global-storyboard.md` for sequence references, continuity and patch renders.
 - **Kling multi-shot:** up to 5 (V3) or 6 (O3) cuts in one generation with shared Elements. Its shot labels and `@Image1` / `@ElementN` tokens are not interchangeable with Seedance. Read `reference/kling-prompting.md`.
 - **Continuing a Seedance 2.0 clip:** Omni Reference with the previous clip as `@video1` is reference-guided continuation. MuAPI's provider-native 2.0 extension routes need the original provider `request_id` and are not in the unified catalog; see `reference/seedance-omni.md`.
 - **Hybrid change or continuation:** honor the chosen edit/extend route (Seedance 2.5 Video Edit, Seedance 2.5 Video Extend). Omni Reference preserves identities and performances with source-bound prompting and native drafts (`pr0ta-hybrid/reference/route-selection.md`); do not force it onto edit mode. For returning coverage, follow `pr0ta-hybrid/reference/hybrid-sequences.md` → "Angle reference memory": approved anchor plus latest usable frame per angle/state, alongside previous continuity video. Dedicated edits keep the source as the only video and earlier-take continuity as a still; extra videos can blend action and sound.

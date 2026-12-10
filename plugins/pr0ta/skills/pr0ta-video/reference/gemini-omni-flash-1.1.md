@@ -39,7 +39,15 @@ For I2V, let the supplied image own appearance and composition; describe motion 
 
 For R2V, finalize each array before writing the prompt. Bind images with zero-based `<IMAGE_REF_N>` tags and videos with zero-based `<VIDEO_REF_N>` tags; for example, `<IMAGE_REF_0> controls identity` and `<VIDEO_REF_0> controls camera motion`. PR0TA compiles these tags from the structured reference plan. Do not invent `@imageN`, one-based `Image N`, or reference-audio bindings.
 
-For Edit, make the source clip authoritative. Request one focused transformation, locate it in space and time when needed, and state the identity, motion, timing, framing, and scene elements that must remain unchanged. Do not send generation-only fields that the Edit schema does not expose. Google moderation has rejected face-identifying prompt language and the word `drone` in provider runs; preserve the blocked receipt as moderation evidence rather than labeling it an outage.
+For `google/gemini-omni-flash/v1.1/edit`, make the verified original camera clip
+authoritative. Supply `video_url` and `prompt`. The route exposes a
+`resolution` control and no dedicated image-reference field. Translate an
+approved still's relevant color, placement and material into the instruction.
+Use this exact 1.1 route when comparing the photographed-plate workflow.
+Request one focused transformation, locate it in space and time when needed,
+and state the identity, motion, timing, framing, and scene elements that must
+remain unchanged. Send only fields in the Edit schema. If Google blocks the
+review or generation, preserve the provider receipt and its stated reason.
 
 Speech-bearing results follow the `pr0ta-audio` indexing rule before editorial use. Inspect actual duration, resolution, reference adherence, dialogue, and sync.
 

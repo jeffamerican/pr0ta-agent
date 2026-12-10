@@ -36,6 +36,11 @@ models per modality and each user may override them in Settings → Tools. A
 team's editors use their team owner's Tools settings and have no Tools tab:
 when a model is missing for one of them, tell them to ask the team owner.
 
+- For video, first decide whether the shot creates a new performance or changes
+  photographed action. An approved set still can inform either workflow. For a
+  small change on a photographed plate, use the source-video edit comparison in
+  `pr0ta-video` → "Photographed plates". Keep Seedance 2.5 Omni Reference among
+  the starting choices for new reference-led shots and storyboard performances.
 - Call `models_preferred(modality)` and put its `model_id` in the request.
   Modalities include `image_model`, `image_edit_model`,
   `reference_to_video_model`, `video_model` (text-to-video), `video_edit_model`
