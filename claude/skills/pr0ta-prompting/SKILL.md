@@ -23,7 +23,7 @@ The visual house principle: **every prompt is completely self-contained.** No as
 | FLUX 3 video | `pr0ta-video/reference/flux-3.md` |
 | LTX 2.5 | `pr0ta-video/reference/ltx-2.5.md` |
 | Kling 4 / V3 / O3 video | `pr0ta-video/reference/kling-prompting.md` |
-| Gemini Omni Flash 1.1 | `pr0ta-video/reference/gemini-omni-flash-1.1.md` |
+| Gemini Omni Flash 1.2 | `pr0ta-video/reference/gemini-omni-flash-1.2.md` |
 | Grok Imagine Video 1.5 | `pr0ta-video/reference/grok-imagine-video-1.5.md` |
 | Motion-control / performance transfer | `pr0ta-video/reference/motion-transfer.md` |
 | GPT Image 2.5 (Sunburst, Flare) | `reference/gpt-image-25.md` |
@@ -38,7 +38,7 @@ The visual house principle: **every prompt is completely self-contained.** No as
 | Seedance 2.5, Wan 3.0 | Plain-language roles ("the first reference video controls camera pace"); no `@` tokens |
 | Kling | `@Image1` is the start image; `@ElementN` for Element bundles; the end image is implicit and never `@Image2` |
 | Hailuo H3 / H3 Max | Literal `Image 1`, `Video 1`, `Audio 1`; dialogue as `(S1)` speakers with `<d>[Language] exact text</d>` |
-| Gemini Omni Flash 1.1 R2V | Zero-based `<IMAGE_REF_N>` and `<VIDEO_REF_N>` |
+| Gemini Omni Flash 1.2 R2V | Zero-based `<IMAGE_REF_N>` and `<VIDEO_REF_N>` |
 | Grok Imagine Video 1.5 R2V | Zero-based `<IMAGE_0>`, `<IMAGE_1>`, … |
 | GPT Image 2.5, Nano Banana, Seedream edits | Natural numbered roles: "Image 1 is the identity reference; Image 2 supplies only the set" |
 | Reve 2.1 Remix | `<frame>N</frame>` |

@@ -45,10 +45,10 @@ These generic multimodal arrays are limited to the exact reference-capable model
 | `alibaba/wan-3.0-prime/text-to-video` | `txt_to_vid` | Required | None | No refs | Fal-native route; `audio`, `enable_thinking: bool`, and `enable_prompt_expansion: bool` controls |
 | `alibaba/wan-3.0-prime/image-to-video` | I2V / optional terminal frame | Optional | Start image | `start_image_url`; optional `end_image_url` | Fal-native field names; audio defaults on |
 | `alibaba/wan-3.0-prime/reference-to-video` | Reference video | Provider-optional | Prompt or a deliberate reference input in PR0TA | 10 `reference_image_urls`, 5 `reference_video_urls`, 5 `reference_audio_urls`; optional `file_url`/`web_url` | File/web context requires `enable_thinking=true` |
-| `google/gemini-omni-flash/v1.1/text-to-video` | `txt_to_vid` | Required | None | No refs | 3–10s, 360p through 4K, native audio |
-| `google/gemini-omni-flash/v1.1/image-to-video` | I2V / FFLF | Required | Start image; optional end | `image_url`, optional `end_image_url` | Output has native audio |
-| `google/gemini-omni-flash/v1.1/reference-to-video` | Reference video | Required | Image or video | Up to 10 `image_urls` and 3 `reference_video_urls` | Zero-based `<IMAGE_REF_N>` / `<VIDEO_REF_N>` bindings; each reference video is at most 3 seconds |
-| `google/gemini-omni-flash/v1.1/edit` | `video_to_video` | Required | Source video | `video_url`; optional `resolution` | No duration, aspect-ratio, reference-array, or audio controls in the current schema |
+| `google/gemini-omni-flash/v1.2/text-to-video` | `txt_to_vid` | Required | None | No refs | 3–15s, 360p through 4K, native audio |
+| `google/gemini-omni-flash/v1.2/image-to-video` | I2V / FFLF | Required | Start image; optional end | `image_url`, optional `end_image_url` | Output has native audio |
+| `google/gemini-omni-flash/v1.2/reference-to-video` | Reference video | Required | Image or video | Up to 10 `image_urls` and 3 `reference_video_urls` | Zero-based `<IMAGE_REF_N>` / `<VIDEO_REF_N>` bindings; each reference video is at most 15 seconds |
+| `google/gemini-omni-flash/v1.2/edit` | `video_to_video` | Required | Source video | `video_url`; optional `resolution` | No duration, aspect-ratio, reference-array, or audio controls in the current schema |
 | `beeble/switchx` | `video_to_video` | Optional when a reference image is sent | Source video plate | `video_asset_id`/`video_url`; optional single `reference_image_asset_ids[0]`/`reference_image_url`, `alpha_mode`, `alpha_asset_id`/`alpha_uri`, `alpha_media_kind`, `max_resolution` | Plate pixels stay; the masked region is regenerated and the kept subject relit; PR0TA registers render, alpha, and source outputs and chunks plates over 240 frames. Read `pr0ta-hybrid` |
 | `fal-ai/birefnet/v2/video` | `video_to_video` | None (omit) | Source video | `video_asset_id`/`video_url`; `parameters`: `model`, `output_mask`, `operating_resolution`, `refine_foreground`, `video_output_type`, `video_quality`, `video_write_mode` | Matte route; returns `matte_asset_id` and `plate_asset_id`. Read `pr0ta-hybrid` |
 | `bria/video/background-removal` | `video_to_video` | None (omit) | Source video | `video_asset_id`/`video_url`; `parameters`: `background_color`, `output_container_and_codec` | RGBA cutout, not a luma matte; `Transparent` requires `webm_vp9` or a ProRes container |
@@ -79,6 +79,8 @@ These generic multimodal arrays are limited to the exact reference-capable model
 | `muapi/seedance-2-character` | Character-construction path | Not enforced | ≥1 image ref (up to 3) | Image fields only | **Character-sheet training.** Requires `character_name` + `outfit_description`. Async; returns Omni token in `result_refs.character_id` for later omni-reference calls. |
 | `muapi/seedance-2-omni-reference-train` | Omni-token training path | Not enforced | ≥1 image ref | Image fields only | **Single-portrait training.** Requires `character_name`. Async; returns Omni token in `result_refs.character_id` for later omni-reference calls. Fastest path into Omni when one clean portrait is enough. See `pr0ta-consistency` → `reference/provider-consistency-systems.md` → "Training the Token". |
 | Kling I2V / ref-to-vid (`kling/*`, `fal-ai/kling-video/*`) | `ref_to_vid` / txt/video | Usually | Generic video rules | Image fields, `element_ids[]`, `elements[]`, `references[]` image entries | **Plus** `camera_control` and `voice_ids[]` (Kling only) |
+
+FLUX 3.1 Video Quality and Fast support text (`txt_to_vid`), image and mixed references (`ref_to_vid`), and source editing (`video_to_video` on the reference route). Fast adds `fast/` in the model ID. Use `image 1`, `video 1` and `audio 1` for separately numbered slots. The source clip is `video 1`. Both tiers use up to eight references including the source, accept 5–20 seconds or `auto`, and return 24 fps MP4 with sound. Resolution options are `720p`, `1080p`, `1440p` and `2160p`, with higher resolutions upscaled from 720p. [Fal FLUX 3.1 Video](https://fal.ai/flux-3.1-video)
 
 The Modes column names the operation. The `mode` value to send comes from `models_get_defaults(model_id).supported_modes`: text-only rows use `txt_to_vid`; I2V, first/last, and reference rows use `ref_to_vid` (FLUX 3 keyframes document `transition`; see `flux-3.md`); edit and motion-transfer rows use `video_to_video`; extension rows use `extend_video`; LTX 2.5 audio-to-video lists `video_audio_to_video` (its reference uses the accepted alias `audio_to_video`).
 
@@ -287,9 +289,9 @@ PR0TA's unified fields are convenience fields, not provider-native fields. A uni
 | **Wan 3.0 / Prime I2V** | MuAPI `wan3.0-image-to-video` or MuAPI `wan3.0-prime-image-to-video` | `prompt`, `image_url` | optional `last_image` terminal frame |
 | **Wan 3.0 / Prime R2V** | MuAPI `wan3.0-reference-to-video` or MuAPI `wan3.0-prime-reference-to-video` | `prompt` | `images_list[]` (10), `videos_list[]` (5), `audios_list[]` (5) |
 | **Wan 3.0 Prime on Fal R2V** | `POST /alibaba/wan-3.0-prime/reference-to-video` | prompt or reference input in PR0TA | `reference_image_urls[]` (10), `reference_video_urls[]` (5), `reference_audio_urls[]` (5), optional `file_url`/`web_url` |
-| **Gemini Omni Flash 1.1 I2V** | `POST /google/gemini-omni-flash/v1.1/image-to-video` | `prompt`, `image_url` | optional `end_image_url` |
-| **Gemini Omni Flash 1.1 R2V** | `POST /google/gemini-omni-flash/v1.1/reference-to-video` | `prompt` plus references in PR0TA | `image_urls[]` (10), `reference_video_urls[]` (3) |
-| **Gemini Omni Flash 1.1 Edit** | `POST /google/gemini-omni-flash/v1.1/edit` | `prompt`, `video_url` | optional `resolution` |
+| **Gemini Omni Flash 1.2 I2V** | `POST /google/gemini-omni-flash/v1.2/image-to-video` | `prompt`, `image_url` | optional `end_image_url` |
+| **Gemini Omni Flash 1.2 R2V** | `POST /google/gemini-omni-flash/v1.2/reference-to-video` | `prompt` plus references in PR0TA | `image_urls[]` (10), `reference_video_urls[]` (3) |
+| **Gemini Omni Flash 1.2 Edit** | `POST /google/gemini-omni-flash/v1.2/edit` | `prompt`, `video_url` | optional `resolution` |
 | **MiniMax H3 Max I2V** | `POST /minimax/h3-max/image-to-video` | `prompt`, image in PR0TA, `prompt_expansion_mode` | `image_url`, optional `end_image_url` |
 | **Hailuo H3 I2V** | `POST /fal-ai/minimax/hailuo-03/image-to-video` | `prompt`, `image_url` | `image_url`, optional `end_image_url` |
 | **Hailuo H3 R2V** | `POST /fal-ai/minimax/hailuo-03/reference-to-video` | `prompt`, image or video | `reference_image_urls[]`, `reference_video_urls[]`, optional `reference_audio_urls[]` |
@@ -362,8 +364,8 @@ Duration is route-specific. Use whole seconds where the route takes an integer a
 | `byteplus/seedance-2.5` and its task routes | `4`..`30` or `-1` (model chooses; edit tasks always `-1`) |
 | `muapi/wan3.0-*` | `2`..`30` |
 | `alibaba/wan-3.0-prime/*` | `smart` or `2`..`30`; omitted means `5` |
-| `google/gemini-omni-flash/v1.1/{text,image,reference}-to-video` | `3`..`10` |
-| `google/gemini-omni-flash/v1.1/edit` | not exposed; follows the source |
+| `google/gemini-omni-flash/v1.2/{text,image,reference}-to-video` | `3`..`15`; I2V caps at `10` with an end image |
+| `google/gemini-omni-flash/v1.2/edit` | not exposed; follows the source |
 | `minimax/h3-max/*` generation routes | `5`..`15` |
 | `minimax/h3-max/lip-sync/image-to-video` | follows the audio (5–14.8 s) |
 | `fal-ai/minimax/hailuo-03/*` | `5`..`15` |

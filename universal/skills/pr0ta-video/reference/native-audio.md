@@ -23,7 +23,7 @@ Send an audio field only when the selected route's `models_get_defaults` schema 
 - **FLUX 3 video:** native audio across the family. Generation schemas expose `generate_audio`, defaulting to `true`, so request silence explicitly; Draft Enhance preserves the draft's audio state and accepts no replacement audio prompt. Read `flux-3.md` for dialogue structure and the Draft lifecycle.
 - **LTX 2.5:** T2V and I2V return synchronized generated audio and expose `generate_audio`, defaulting to `true`. Audio-to-video carries the required source audio into the synchronized result and uses a narrower payload surface. Read `ltx-2.5.md` before sending A2V fields.
 - **Wan 3.0 / Prime:** T2V, I2V, and R2V generate synchronized audio by default through `enable_audio: true` on MuAPI routes (Fal-native Prime uses `audio`). Set `enable_audio: false` explicitly for silent output; standard and Prime share this contract.
-- **Gemini Omni Flash 1.1:** generation routes return native audio with no toggle. The Edit route documents no audio control and has returned audio-bearing output; inspect it.
+- **Gemini Omni Flash 1.2:** generation routes return native audio with no toggle. The Edit route documents no audio control and has returned audio-bearing output; inspect it.
 - **Grok Imagine Video 1.5:** the provider advertises native synchronized audio with no toggle; PR0TA verifies audio on the delivered file.
 - **Kling:** on routes whose live defaults expose `sound`, PR0TA maps `sound: "on"` / `"off"` to the provider's audio field; some Kling routes also expose `voice_ids` (check the schema). Kling O3 4K video-to-video preserves source audio with `keep_audio`.
 - **Seedance 2.0:** audio controls are route-dependent; the VIP schemas document no universal control.

@@ -36,7 +36,7 @@ Behavior:
 | `video` | `ref_to_vid` | Reference-to-video (Kling, Runway, etc.) |
 | `video` | `txt_to_vid` | Text-to-video (Seedance, LTX, etc.) |
 | `video` | `extend_video` / `video_extend` | Extend a source video with a cataloged extension model |
-| `video` | `video_to_video` | Transform a source video with an edit-capable model (Beeble SwitchX, Seedance 2.5 Edit, Gemini Omni Flash 1.1 edit), or derive a matte with `fal-ai/birefnet/v2/video` or `bria/video/background-removal` (no prompt; provider controls go in `parameters`); SwitchX also accepts `alpha_asset_id` mattes |
+| `video` | `video_to_video` | Transform a source video with an edit-capable model (Beeble SwitchX, Seedance 2.5 Edit, Gemini Omni Flash 1.2 edit), or derive a matte with `fal-ai/birefnet/v2/video` or `bria/video/background-removal` (no prompt; provider controls go in `parameters`); SwitchX also accepts `alpha_asset_id` mattes |
 | `3d` | `image_to_3d` | Image-to-3D asset/body generation (SAM 3D, Meshy, Rodin, etc.) |
 | `3d` | `text_to_3d` | Prompt-to-3D asset generation (Tripo H3.1 and Hunyuan 3D v3.1) |
 | `3d` | `mesh_cleanup_3d` | Clean up an existing GLB/OBJ with Hunyuan 3D Smart Topology |

@@ -152,7 +152,7 @@ Omni Reference packet above has its own role-bound continuity workflow.
 | `byteplus/seedance-2.5` (Hybrid runs it as an edit task) | As above, through the reference route, with the plate as the only video; re-lay the source sound in Post (keeping it via `generate_audio: false` is verified only on the video-edit route) | As above | Images, videos, audio | Same intent when audio references must ride along, up to 1080p |
 | `muapi/seedance-2.5-video-edit` (`-480p`, `-1080p`, `-4k`) | As the ModelArk video edit | As above | Up to 30 images, 10 audio | 4K delivery (an upscale), or the Spicy/International 4K variants; a ModelArk real-person refusal falls back here by itself (do not resubmit) |
 | `muapi/seedance-2.5-omni-reference` with `omni_reference_task_type: "edit"` | As above, with the plate as the only video (no source field: with several videos the prompt decides which one is edited) | As above; the soundtrack is always generated (the provider can refuse it as possibly copyrighted audio) | Images, videos, audio | Edits on MuAPI where other references must ride along; re-lay recorded dialogue in Post. Not for a finishing re-edit that keeps recorded sound: use the video-edit route |
-| `google/gemini-omni-flash/v1.1/edit` | Scene continuity by reinterpretation | Natural-language change | None | Prompt-only edits; inspect the boundary near five seconds |
+| `google/gemini-omni-flash/v1.2/edit` | Scene continuity by reinterpretation | Natural-language change | None | Prompt-only edits on clips up to 15 seconds |
 | `muapi/gemini-omni-video-edit` | Motion and audio continuity | Restyle, relight, subject swap | Image references, character IDs | Reference-driven Gemini edits |
 | `fal-ai/minimax/hailuo-03/reference-to-video` with the source as `Video 1` | Motion from the reference | Focused edit | Images, videos, audio | H3-native focused edits with native audio |
 | `fal-ai/kling-video/o3/pro/video-to-video/edit` | Timing | Characters, objects, backgrounds | Elements and images | Subject replacement; source must be 24 to 60 fps |
@@ -168,7 +168,7 @@ Omni Reference packet above has its own role-bound continuity workflow.
 - SwitchX infers camera motion only from the kept region. When the kept region is a static subject on a lateral pan, expect background drift; either keep more of the real set unmasked or move to a Seedance edit with the plate as its only video.
 - Seedance edits default to BytePlus ModelArk up to 1080p (cheaper per second than MuAPI). ModelArk refuses a source clip or reference that may show a real person, which live-action plates often do; Hybrid Studio then renders the same edit on MuAPI's route of the same resolution automatically (the refused attempt is hidden; do not resubmit). Choose a MuAPI route directly only for 4K or the Spicy/International variants.
 - Seedance 2.5 Video Edit exposes `generate_audio`; set it false to request source-audio preservation and verify the delivered soundtrack. Seedance 2.5 Omni on MuAPI has no such field: its edits always generate sound.
-- Gemini Omni Flash 1.1 edit has no reference-image field; use it for prompt-only changes only.
+- Gemini Omni Flash 1.2 edit has no reference-image field; use it for prompt-only changes only.
 - Kling O3 V2V edit rejects 23.976 fps sources; conform to 24 fps first.
 - Relight-only routes do not change the background; pair them with a matte-based composite when both must change.
 

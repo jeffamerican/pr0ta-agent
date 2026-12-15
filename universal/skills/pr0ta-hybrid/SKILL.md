@@ -89,7 +89,7 @@ per-shot mattes or a dedicated edit operation.
 | Keep the performance pixels exactly, change background, lighting, props, or wardrobe | `beeble/switchx` (`video_to_video`), `custom` matte for actors | Source pixels drive the output; the masked region is regenerated and the kept subject is relit to the reference |
 | Angle-matched reference plate from one frame | `beeble/switchx-image` (`edit_img`) | Same engine on a still; fast iteration before a video pass |
 | Keep the performance and likeness, change the world, light, wardrobe or style | Seedance 2.5 Video Edit, or Omni with `omni_reference_task_type: "edit"`, the plate as the only video | Every pixel redrawn; faces, performance and timing hold when the prompt locks them (check against the source). Only the Video Edit route keeps the source's sound (`generate_audio: false`); MuAPI Omni always generates it |
-| Natural-language change with no reference image | A prompt-only edit route from `video_to_video_model` (Gemini Omni Flash 1.1 Edit is one) | Prompt-only source edit; inspect the result near the five-second mark |
+| Natural-language change with no reference image | A prompt-only edit route from `video_to_video_model` (Gemini Omni Flash 1.2 Edit is one) | Prompt-only source edit for clips up to 15 seconds |
 | Replace the subject as well as the background | Kling O3 Pro V2V edit, Pixverse swap | Element and reference driven replacement; not pixel-preserving |
 | Relight only, no background change | LightX relight, Topaz video relight, or SwitchX `fill` | Illumination change without a new plate |
 | Clean matte from footage | `fal-ai/birefnet/v2/video` (`video_to_video`, no prompt) with `output_mask` | Returns a grayscale matte video PR0TA registers as a matte asset and exposes as `matte_asset_id` |
@@ -192,7 +192,7 @@ Free; the result is a new asset and the source is untouched. Limits: 60 s, 4096�
 
 ## Pricing
 
-Use `models_list` and `GET /api/crew/model_pricing?model_id={model_id}` to quote each exact route and output configuration. SwitchX rounds each job or chunk up to a 30-frame block. A still is one block. Plates at 720p or below use the 720p price, one-third of 1080p. Quote the real `video_asset_id` so the estimate uses its length, size and frame rate, including one extra block per job until the worker counts frames. Test at 720p before a 1080p final. Failed jobs are uncharged. Probe plates before submitting.
+Use `models_get_defaults` or `GET /api/crew/model_defaults?model_id={model_id}` for current fields. Fetch live pricing with `GET /api/crew/model_pricing?model_id={model_id}` and quote the exact request. SwitchX rounds each job or chunk up to a 30-frame block. A still is one block. Plates at 720p or below use the 720p price, one-third of 1080p. Quote the real `video_asset_id` so the estimate uses its length, size and frame rate, including one extra block per job until the worker counts frames. Test at 720p before a 1080p final. Failed jobs are uncharged. Probe plates before submitting.
 
 ## QC Gate
 
@@ -212,7 +212,7 @@ a correction, adjust the input or prompt that controls the observed problem.
 ## Cross-Skill Pointers
 
 - **Generating the look reference?** Resolve the edit model with `models_preferred(modality: "image_edit_model")`; read `pr0ta-image` for edit modes and `pr0ta-prompting` for the designed-world contract.
-- **Choosing a Seedance or other generative edit route?** Read `pr0ta-video` → `reference/seedance-2.5.md`, `reference/gemini-omni-flash-1.1.md`, `reference/hailuo-h3.md`, and `reference/kling-prompting.md`. For a world swap around live action, write it with `pr0ta-video/reference/seedance-2.5-prompt-craft.md` → "Replace the World Around Live Action".
+- **Choosing a Seedance or other generative edit route?** Read `pr0ta-video` → `reference/seedance-2.5.md`, `reference/gemini-omni-flash-1.2.md`, `reference/hailuo-h3.md`, and `reference/kling-prompting.md`. For a world swap around live action, write it with `pr0ta-video/reference/seedance-2.5-prompt-craft.md` → "Replace the World Around Live Action".
 - **Writing any prompt here?** Grade it with `pr0ta-prompting/reference/prompt-rubric.md` before submitting; send only an A.
 - **Building the Marble world?** Read `pr0ta-prompting` → `reference/marble-world-generation.md`.
 - **Recurring locations across shots?** Read `pr0ta-consistency` for the continuity rules; this skill owns the mechanics.

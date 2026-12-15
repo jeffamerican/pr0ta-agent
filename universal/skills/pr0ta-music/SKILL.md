@@ -264,3 +264,7 @@ end, strip a stem) before regenerating.
    "Audio Mix"; `pr0ta-sync` gives levels by content type).
 5. Check the balance with `audio_analyze` before rendering a preview, and with
    `audio_meter` when a loudness spec matters.
+
+## Mureka on Fal
+
+Song and Instrumental accept MP3, WAV or FLAC in `output_format`. For a request without a prompt, supply `parameters.lyrics` for Song or `parameters.instrumental_id` for Instrumental. Mureka 9.5 Song accepts a duration target of 120–300 seconds. Check the selected model with `models_get_defaults`.

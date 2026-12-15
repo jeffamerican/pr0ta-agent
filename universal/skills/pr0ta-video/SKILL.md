@@ -32,7 +32,7 @@ Use the platform's modality defaults or the user's explicit model. Kling 4 super
 | Remove a background | `video_bg_removal_model` |
 
 2. If the user named a model, use it. Otherwise resolve the key with `models_preferred(modality=...)`; `pr0ta-api` → "Choosing a model" owns the full rule, including a null `model_id`.
-3. Call `models_get_defaults(model_id)`. Send a `mode` from its `supported_modes` unless the model reference documents a route-specific mode, and treat its schema as the field, enum, duration, and resolution authority. Several image-to-video routes (Gemini Omni Flash 1.1, H3 Max, Wan 3.0 Prime, Grok Imagine Video 1.5, and others) accept only `ref_to_vid`.
+3. Call `models_get_defaults(model_id)`. Send a `mode` from its `supported_modes` unless the model reference documents a route-specific mode, and treat its schema as the field, enum, duration, and resolution authority. Several image-to-video routes (Gemini Omni Flash 1.2, H3 Max, Wan 3.0 Prime, Grok Imagine Video 1.5, and others) accept only `ref_to_vid`.
 4. A `draft_mode` block in `models_get_defaults` means native drafts. Draft new or changed shots and exploratory attempts first; review, then finish accepted drafts at `draft_mode.final_resolution`. Generate directly for an already-approved shot, edit or extend. Before final delivery, finish the drafts the cut plays (`post_drafts_list`). Read `reference/draft-to-final.md`.
 5. Read the model reference for the resolved id (routing table below) before writing its prompt.
 6. For cost-sensitive choices, query `GET /api/crew/model_pricing?model_id={model_id}` for each exact candidate and output configuration. Skills carry no prices.
@@ -45,7 +45,7 @@ Use `video_to_video_model` when the photographed action and timing must carry
 through a small set change. An approved still supplies appearance guidance. The
 verified, display-transformed camera clip supplies the performance. For a
 restrained background edit, compare Kling O3 4K Video-to-Video Reference first
-and Gemini Omni Flash 1.1 Edit as a lower-cost candidate. Read their route
+and Gemini Omni Flash 1.2 Edit as a lower-cost candidate. Read their route
 references below, check the project's model settings and live quotes, and get
 the usual approval for paid jobs. A named provider or a requirement to finish a
 saved 480p draft on its native 4K route takes precedence. If the chosen test
@@ -68,7 +68,7 @@ Use these only when the user asks for the capability; they are not a ranking.
 - **Lower-cost 480p/720p iterations:** use Seedance 2.5 Flash on ModelArk. See `reference/seedance-2.5-prompt-craft.md` for reference and delivery choices.
 - **Audio owns the timing:** LTX 2.5 audio-to-video builds picture around a required source track; lip-sync routes animate a still or clip to finished dialogue.
 - **Performance transfer from a driving video:** motion-control routes; read `reference/motion-transfer.md`.
-- **Native 4K:** BytePlus ModelArk Seedance 2.5 (explicit per-request approval when pricing is unknown), fal Seedance 2.5 standard/US, Gemini Omni Flash 1.1 (`4k`), and Kling V3/O3 4K routes. BytePlus and fal also finish native 480p drafts at 4K; MuAPI completes saved drafts at 1080p or 4K on its resolution-selectable routes. Read `reference/draft-to-final.md`.
+- **Native 4K:** BytePlus ModelArk Seedance 2.5 (explicit per-request approval when pricing is unknown), fal Seedance 2.5 standard/US, Gemini Omni Flash 1.2 (`4k`), and Kling V3/O3 4K routes. BytePlus and fal also finish native 480p drafts at 4K; MuAPI completes saved drafts at 1080p or 4K on its resolution-selectable routes. Read `reference/draft-to-final.md`.
 - **Colour-critical 10-bit 1080p or MOV 4:4:4:** the BytePlus ModelArk Seedance 2.5 routes (`byteplus/seedance-2.5` and its image-to-video, first/last, edit, and extend task routes).
 - **Seedance 2.5 provider:** when you choose a Seedance 2.5 route yourself, BytePlus ModelArk (`byteplus/seedance-2.5*`, `resolution` 480p/720p/1080p) is the default: it costs less per second than MuAPI up to 1080p. A reference or driving video that may show a real person is refused by ModelArk and rendered on MuAPI automatically at the same resolution (no resubmit). Use the curated BytePlus or fal routes for native 4K (BytePlus with unknown pricing requires the person to approve each exact paid request). Keep MuAPI for its 4K generation, Spicy/International, and motion-control routes, and Seedance 2.0 Omni for Seedance Characters. A model the user named or `models_preferred` resolved is used as given. Read `reference/seedance-2.5.md` → "Provider Choice".
 - **Many reference images with tagged roles:** Grok Imagine Video 1.5 reference-to-video (1–7 images tagged `<IMAGE_0>`…), Seedance 2.5 Omni (up to 30 images, 10 videos, 10 audios).
@@ -82,7 +82,7 @@ Route by the resolved `model_id`:
 | `muapi/seedance-2.5-*`, `byteplus/seedance-2.5` | `reference/seedance-2.5.md` and `reference/seedance-2.5-prompt-craft.md` (writing); for songs and sung performance also `reference/seedance-2.5-sync-sound.md` |
 | `muapi/seedance-2-*`, `muapi/sd-2-vip-*` (Seedance 2.0) | `reference/seedance-omni.md`; for storyboard chunks with a global visual bible also `reference/seedance-global-storyboard.md` |
 | `muapi/wan3.0-*`, `alibaba/wan-3.0-prime/*` | `reference/wan-3.0.md` |
-| `google/gemini-omni-flash/v1.1/*` | `reference/gemini-omni-flash-1.1.md` |
+| `google/gemini-omni-flash/v1.2/*` | `reference/gemini-omni-flash-1.2.md` |
 | `fal-ai/minimax/hailuo-03/*`, `minimax/h3-max*` | `reference/hailuo-h3.md` |
 | `blackforestlabs/flux-3/*`, `blackforestlabs/flux-3-max/*` | `reference/flux-3.md` |
 | `lightricks/ltx-2.5/*` | `reference/ltx-2.5.md` |
@@ -177,7 +177,7 @@ When a narration beat exceeds generation limits: split at a natural clause, exte
 
 ## Native Audio and Dialogue
 
-Audio controls are endpoint-specific. Send an audio field (`sound`, `audio`, `generate_audio`, or Wan's `enable_audio: bool`) only where the selected schema exposes it. A missing toggle does not mean silence: Seedance 2.5, H3, H3 Max, and Gemini Omni Flash 1.1 generation routes return audio-bearing video; MuAPI Wan uses `enable_audio: bool` while Fal Wan Prime uses `audio`; FLUX 3 and LTX 2.5 expose `generate_audio`. Read `reference/native-audio.md` and the model reference.
+Audio controls are endpoint-specific. Send an audio field (`sound`, `audio`, `generate_audio`, or Wan's `enable_audio: bool`) only where the selected schema exposes it. A missing toggle does not mean silence: Seedance 2.5, H3, H3 Max, and Gemini Omni Flash 1.2 generation routes return audio-bearing video; MuAPI Wan uses `enable_audio: bool` while Fal Wan Prime uses `audio`; FLUX 3 and LTX 2.5 expose `generate_audio`. Read `reference/native-audio.md` and the model reference.
 
 A character's voice in a video comes from their approved Casting voice: generate the line with `generation_submit` naming the speaker (`character_name`; `pr0ta-audio` → "One voice per speaker") and pass that take as the shot's audio, or pass the approved voice as the reference. The Operator's video request (and its Production Queue render of a shot's line) is refused when the audio is a take whose voice was copied from a clip nobody approved, or a cut of one. A wrong voice in a kept single-speaker video take is fixed with Voice Change when the speaker's approved voice is an ElevenLabs voice; a take with several speakers, or an approved voice that is only a clip, needs a new take.
 
