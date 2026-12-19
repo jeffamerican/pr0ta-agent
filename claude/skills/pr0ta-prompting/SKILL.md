@@ -19,7 +19,7 @@ The visual house principle: **every prompt is completely self-contained.** No as
 | Seedance 2.5 (MuAPI or ModelArk), including Seedance 2.5 Omni Reference, Video Edit, and Video Extend | `pr0ta-video/reference/seedance-2.5.md`; sung performance: `pr0ta-video/reference/seedance-2.5-sync-sound.md` |
 | Seedance 2.0 Omni and other 2.0 routes | `pr0ta-video/reference/seedance-omni.md`; storyboard chunks: `pr0ta-video/reference/seedance-global-storyboard.md` |
 | Wan 3.0 and Wan 3.0 Prime | `pr0ta-video/reference/wan-3.0.md` |
-| MiniMax Hailuo H3, H3 Max, H3 Max Multi-Angle | `pr0ta-video/reference/hailuo-h3.md` |
+| MiniMax H3 Max, Max Turbo and Multi-Angle | `pr0ta-video/reference/hailuo-h3.md` |
 | FLUX 3 video | `pr0ta-video/reference/flux-3.md` |
 | LTX 2.5 | `pr0ta-video/reference/ltx-2.5.md` |
 | Kling 4 / V3 / O3 video | `pr0ta-video/reference/kling-prompting.md` |
@@ -27,7 +27,7 @@ The visual house principle: **every prompt is completely self-contained.** No as
 | Grok Imagine Video 1.5 | `pr0ta-video/reference/grok-imagine-video-1.5.md` |
 | Motion-control / performance transfer | `pr0ta-video/reference/motion-transfer.md` |
 | GPT Image 2.5 (Sunburst, Flare) | `reference/gpt-image-25.md` |
-| Other image models (Nano Banana, Seedream, Midjourney, Kling Image, Grok Image, Reve), Meshy 3D, TTS, Seed Audio, Lyria | `reference/model-modality-guides.md` |
+| New video routes, 4K, images, 3D and audio | `reference/model-modality-guides.md` |
 | Any on-screen text in image or video | `pr0ta-video/reference/generative-typography.md` |
 
 ### Reference Syntax Is Per Model
@@ -35,12 +35,13 @@ The visual house principle: **every prompt is completely self-contained.** No as
 | Family | How references are named in the prompt |
 |---|---|
 | Seedance 2.0 | Lowercase positional `@image1..9`, `@video1..3`, `@audio1..3`; `@character:<request_id>` and `@omni-character:<char_id>` are different token families |
+| Seedance 2.6, Muse 2, PixVerse V7 | Follow the selected route's guide for ordered media roles and tokens. |
 | Seedance 2.5, Wan 3.0 | Plain-language roles ("the first reference video controls camera pace"); no `@` tokens |
 | Kling | `@Image1` is the start image; `@ElementN` for Element bundles; the end image is implicit and never `@Image2` |
 | Hailuo H3 / H3 Max | Literal `Image 1`, `Video 1`, `Audio 1`; dialogue as `(S1)` speakers with `<d>[Language] exact text</d>` |
 | Gemini Omni Flash 1.2 R2V | Zero-based `<IMAGE_REF_N>` and `<VIDEO_REF_N>` |
 | Grok Imagine Video 1.5 R2V | Zero-based `<IMAGE_0>`, `<IMAGE_1>`, … |
-| GPT Image 2.5, Nano Banana, Seedream edits | Natural numbered roles: "Image 1 is the identity reference; Image 2 supplies only the set" |
+| GPT Image, Nano Banana, H3 Image and Seedream edits | Natural numbered roles such as “Image 1 is the identity reference. Image 2 supplies only the set.” |
 | Reve 2.1 Remix | `<frame>N</frame>` |
 | FLUX 3 keyframes | Unique `frame_index` values on a 24 fps timeline, not seconds |
 

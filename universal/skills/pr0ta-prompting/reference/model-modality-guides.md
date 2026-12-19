@@ -1,14 +1,18 @@
 # Model and Modality Prompt Routing
 
-Use this reference whenever the selected model belongs to one of the curated families below. Prompting advice is keyed by **exact model family plus active operation**. A family name alone is never enough.
+Choose the guide for the exact model and operation.
 
 ## Required Routing Order
 
 1. Resolve the exact `model_id`: the user's named model, else `models_preferred(modality=...)`, else a choice from `models_list(modality=...)` (see `pr0ta-image` and `pr0ta-video`).
-2. Resolve the active operation: T2V, I2V, audio-to-video, first/last frame, Omni/reference, video edit/extend, T2I, image edit/reference, image-to-3D, TTS, audio reference, image-to-audio, text-to-music, or image-to-music.
+2. Identify the operation, such as video generation from references, editing a plate, or directing speech.
 3. Apply only the matching row below. Do not transfer tokens, section grammar, negative-prompt behavior, or reference semantics across models or routes.
 4. Query `models_get_defaults` before building the payload. This reference controls prompt writing, not the live endpoint schema.
 5. When a deep reference is named, read it before producing the final provider prompt.
+
+Start with [Seedance 2.6](../../pr0ta-video/reference/seedance-2.6.md), [H3 Max](../../pr0ta-video/reference/hailuo-h3.md), or the [4K route guide](../../pr0ta-video/reference/four-k-generation.md) for current video work. For Nano Banana, GPT Image 2.6, H3 Image and Seedream 5.5 use [priority image prompting](../../pr0ta-image/reference/priority-image-prompting.md). For ElevenLabs, Suno and Seed start with [audio performance prompting](../../pr0ta-audio/reference/audio-performance-prompting.md).
+
+Use the route guides for [Muse Image 2](../../pr0ta-image/reference/muse-image-2.md), [Muse Video 2](../../pr0ta-video/reference/muse-video-2.md), [Kling 4.5 and PixVerse V7](../../pr0ta-video/reference/kling-4.5-pixverse-v7.md), and [LTX layout rendering and Descript lip sync](../../pr0ta-hybrid/reference/layout-and-lipsync.md).
 
 ## Video Models
 

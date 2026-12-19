@@ -39,7 +39,7 @@ The browser returns normalized voice rows across ElevenLabs, Gemini/Google, Mini
       "voice_type": "Gemini Flash",
       "description": "Kore - Firm voice preset for google TTS.",
       "source": "static_preset",
-      "supported_models": ["fal-ai/gemini-3.1-flash-tts"],
+      "supported_models": ["google/gemini-3.8-flash-tts"],
       "selection": {
         "provider": "google",
         "voice_id": "Kore",
@@ -88,7 +88,7 @@ Copy the returned `selection` fields into the later TTS request. Do not hand-map
 
 | Model ID | Mode Hint | Purpose |
 |----------|-----------|---------|
-| `fal-ai/gemini-3.1-flash-tts` | `txt_to_speech` | Gemini text-to-speech |
+| `google/gemini-3.8-flash-tts` | `txt_to_speech` | Gemini text-to-speech |
 | `eleven_v3` | `txt_to_speech` | ElevenLabs text-to-speech |
 | `eleven_voice_design_prompt` | `voice_design` | Prompt-based voice design |
 | `eleven_ttv_v3` | `voice_design` | Voice design (v3 variant) |

@@ -1,6 +1,6 @@
-# MiniMax Hailuo H3 on Fal
+# MiniMax H3 Max on Fal
 
-Use this reference for the Hailuo H3 and H3 Max PR0TA endpoints. H3 has a model-specific audiovisual prompt grammar. Do not reuse Kling `@Element` tokens, Seedance `@image` tokens, or older Hailuo bracketed Director commands.
+Use this reference for H3 Max and H3 Max Turbo. Hailuo H3 Base entries below describe existing route contracts. Max inherits MiniMax's audiovisual prompt grammar and adds Fal-specific prompt expansion, reference and camera controls. Use literal `Image 1`, `Video 1` and `Audio 1` when binding mixed references.
 
 ## Contents
 
@@ -30,7 +30,7 @@ Modes: the text-to-video routes use `txt_to_vid`; every image-to-video, multi-an
 
 H3 Max is a separate Fal contract, not a replacement identifier for H3. T2V/I2V `prompt_expansion_mode` is `disabled`, `balanced`, or `quality`; R2V requires `balanced` or `quality`. All default to `balanced`. PR0TA's I2V modality deliberately requires an image even though Fal can fall back to T2V when the raw endpoint omits it. Query live defaults before carrying fixed-2K H3 assumptions into H3 Max.
 
-H3 Max Turbo adds `minimax/h3-max-turbo/text-to-video` and `minimax/h3-max-turbo/image-to-video`. Both generate 5–15 seconds at 480P/768P/1080P with native audio and `prompt_expansion_mode` balanced/quality. The I2V route accepts optional `end_image_url` for first/last-frame work. No Turbo R2V route exists in the catalog. Query the live estimate before generation.
+H3 Max Turbo adds `minimax/h3-max-turbo/text-to-video` and `minimax/h3-max-turbo/image-to-video`. Both generate 5–15 seconds at 480P/768P/1080P with native audio. The I2V route accepts optional `end_image_url` for first/last-frame work. Fal also publishes a [Turbo reference API](https://fal.ai/models/minimax/h3-max-turbo/reference-to-video/api). Check `models_list` for availability in PR0TA and use the exact selected route's contract.
 
 For H3 Max R2V, use separate `reference_image_urls`, `reference_video_urls`, and `reference_audio_urls`, or send an ordered `reference_conditions` list of `{type, url}` entries. Bind literal `Image 1`, `Video 1`, and `Audio 1` roles in the prompt. The limits are nine images, three videos, three audio clips, and twelve files total. Each video or audio clip must run 2–15 seconds. Each modality has its own 15-second total.
 
@@ -40,7 +40,19 @@ For H3 Max Extend, `output=extended` includes the whole source. The `continuatio
 
 Aspect ratios for T2V are `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, and `9:16`. Reference-to-video also accepts `adaptive`. I2V has no aspect-ratio field: prepare the first image at the delivery ratio.
 
-Fal's H3 prompt ceiling is 2,000 characters. Fal exposes only `2K`, 24 fps output, and 5–15 seconds even where upstream MiniMax documentation describes a broader H3 service. The checked-in Fal schema is authoritative for PR0TA payloads.
+Check the route-specific prompt limit. The existing Hailuo 03 rows describe PR0TA's legacy 2K contract. Fal's newer `minimax/h3/text-to-video` documents 2K and 4K outputs upscaled from 768P. H3 Max T2V has a 1080P ceiling, including latent refinement from 768P. For 4K delivery, see [4K workflows](four-k-generation.md). [Fal H3 Max schema](https://fal.ai/models/minimax/h3-max/text-to-video/api) · [Fal H3 Base schema](https://fal.ai/models/minimax/h3/text-to-video/api)
+
+## Direct H3 Max deliberately
+
+- Try `balanced` for an ordinary shot. For a complete timecoded brief with exact quotation or frame choreography, compare `disabled` if the chosen route exposes it. Use `quality` when the brief needs a fuller visual interpretation, then review the returned expansion when available. On an R2V route, use the expansion modes allowed by that route's schema.
+- For a motion problem, pick the smallest input change that gives the model physical evidence. An opening still anchors pose and camera. A source clip anchors performance or camera motion. A closing still anchors the landing. Keep scene and wardrobe references out of the driving clip's job description.
+- At the end of the shot, specify a stable composition and active sound tails. For a spoken line, use one named speaker per utterance, leave space before and after, and compare actual speech and duration to the edit. Use a fixed approved soundtrack when supported and exact cadence is already established.
+
+```text
+integrated_multimodal_description: [Shot 1] A medium profile of the station attendant at the brake lever, blue window light from screen left. In one slow lateral track, follow her hand to the lever. She pulls it and holds after the latch catches. (S1) <d>[English] Hold the doors.</d> Maintain the medium profile through the line.
+overall_soundscape: A steel click as the latch catches, then low air pressure and the attendant's quiet breath.
+non_diegetic_music: N/A
+```
 
 ## H3 Base Prompt Grammar
 

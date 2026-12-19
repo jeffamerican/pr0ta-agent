@@ -3,7 +3,7 @@
 Resolve `muapi/suno-speech` with `models_list` and `models_get_defaults` before
 booking an audition. Use `generation_submit` with `generator: audio`,
 `mode: txt_to_speech`, and the selected model. Send the script as `text` with
-`parameters.custom_mode: true`.
+`parameters.custom_mode: true`. PR0TA sends MuAPI's `V6_1` speech model.
 Keep it under 5,000 characters and put performance direction in
 `parameters.tone`. For example, give an off-screen station announcement a calm
 delivery with a short pause before the destination. Use `custom_mode: false`

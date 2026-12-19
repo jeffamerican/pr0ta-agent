@@ -21,6 +21,12 @@ new ones.
 
 Pass `project_id` on every call; parallel submission limits are in `pr0ta-api` → "Rate limits and concurrency".
 
+For Fal Gemini 3.8 Flash TTS, put the exact spoken words in `prompt` and the
+delivery in `style_instructions`. For two-person dialogue, supply two speaker
+IDs and voices plus ordered turns, with delivery directions beside the
+appropriate line. Inline vocal cues such as `<laugh>` and `<sigh>` are
+available for a single speaker. [Fal Gemini 3.8 Flash TTS API](https://fal.ai/models/google/gemini-3.8-flash-tts/api)
+
 ## Choose the model
 
 Every generation step resolves its model from the platform:
@@ -40,9 +46,10 @@ Every generation step resolves its model from the platform:
 | Resolved model | Read |
 |---|---|
 | ElevenLabs v4 (`eleven_v4`, `eleven_v4_turbo`) or v3 (`eleven_v3`) | `reference/elevenlabs-v3-audio-tags.md` |
-| Gemini TTS routes (`fal-ai/gemini-3.1-flash-tts`, `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`) | `reference/gemini-tts.md` |
+| Gemini 3.8 Flash and Flash Lite TTS (Fal, direct Google or MuAPI) | `reference/gemini-tts.md` |
 | Seed Audio 1.5 (BytePlus, Fal, or MuAPI scene audio) | `reference/seed-audio.md` |
-| Suno Speech (`muapi/suno-speech`) | `reference/suno-speech.md` |
+| Seed TTS 3.0 (`muapi/seed-tts-3.0`) | [Audio performance prompting](reference/audio-performance-prompting.md) |
+| Suno Speech 6.1 (`muapi/suno-speech`) | `reference/suno-speech.md` |
 | Any other route | its `models_get_defaults` fields |
 
 Prompt grammar per model family (ElevenLabs V4/V3, Gemini TTS, Seed Audio) is in

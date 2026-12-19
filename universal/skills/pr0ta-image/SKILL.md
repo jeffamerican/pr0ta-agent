@@ -5,7 +5,9 @@ description: "PR0TA image generation and editing: key frames, reference stills, 
 
 # Image Generation and Editing
 
-For images that will become Element or Character source material, read `pr0ta-consistency`. Before writing a prompt, read `pr0ta-prompting` and, for the resolved model, its row in `pr0ta-prompting/reference/model-modality-guides.md` (GPT Image 2.5 also has `pr0ta-prompting/reference/gpt-image-25.md`).
+For [Muse Image 2](reference/muse-image-2.md), use ordered image tokens for composites and quote exact typography. [Mesh and expansion workflows](reference/mesh-and-expansion.md) cover Meshy T3 Preview, Seed3D 3.0, SAM 3D Objects and Pixelcut Expand.
+
+For images that will become Element or Character source material, read `pr0ta-consistency`. Start with [priority image prompting](reference/priority-image-prompting.md) for Nano Banana 3, Nano Banana Pro, GPT Image 2.6, H3 Image or Seedream 5.5. For other families, use the model's row in `pr0ta-prompting/reference/model-modality-guides.md`.
 
 For an existing project, call `memory_context_pack` with the scene, character, asset, or department scope. Use approved visual decisions, references, continuity constraints, and conflicts when writing the prompt. After selecting a hero still, rejecting a take, or establishing a visual rule, record it with `memory_record_decision` or `memory_record_note`.
 

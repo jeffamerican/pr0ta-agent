@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "skills_version": "6.24.20",
-  "released_at": "2026-12-14",
-  "source_revision": "v6.24.20",
-  "minimum_platform_version": "1.29.95",
+  "skills_version": "6.24.21",
+  "released_at": "2026-12-18",
+  "source_revision": "v6.24.21",
+  "minimum_platform_version": "1.29.100",
   "distribution_repository": "https://github.com/jeffamerican/pr0ta-agent",
   "mcp_endpoint": "https://app.pr0ta.com/api/mcp/mcp",
   "documentation_url": "https://www.protafilmmaker.com/downloads/skills/",
@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07661-mot",
-  "bundle_sha256": "e949c04cde04343e68deac65a1cfacf1367fe6e6fd1b4aaf04bb2ba56cb3c68c",
+  "platform_revision": "pr0ta-platform-07691-hod",
+  "bundle_sha256": "d449120a3161551d881573c9107827b6833658daca90c9c5230d2d3ac913f3fb",
   "skills": [
     {
       "name": "pr0ta",
@@ -29,7 +29,7 @@
     {
       "name": "pr0ta-api",
       "description": "PR0TA MCP and REST contract reference: connecting and auth, project_id handling, model resolution with models_preferred, the unified generation request, task lifecycle, polling and cancel, completion subscriptions, errors, rate limits, development and Operator mission endpoints, and an index of route references (assets, timeline, narration, voices, review rooms). Read when a workflow skill does not give the exact contract or when debugging an API failure.",
-      "content_sha256": "4544234c8c63951d996ccf7f46fa4657d207067d715aad0e9c786447ceb6e396",
+      "content_sha256": "cf1f02b196a18777e4d4a79e43d5b5313054bb9202b277184208822cff97c154",
       "documents": [
         {
           "path": "SKILL.md",
@@ -145,7 +145,7 @@
         },
         {
           "path": "reference/voice-v2.md",
-          "sha256": "4fc6d97ac0b17474c4a174f9d322c5272a1002976b577cda5c3d6c3711920b8f"
+          "sha256": "fed04af175c2f7df337f178001a51541c1f7fe47021252da9cc0eb6cdf6dbf47"
         },
         {
           "path": "reference/workflow-gates.md",
@@ -156,11 +156,15 @@
     {
       "name": "pr0ta-audio",
       "description": "PR0TA speech and voice: narration, voiceover, dialogue and scene dialogue takes (text-to-speech), voice clone, voice design, voice changer (speech-to-speech), lip sync audio, transcription, word timing, subtitles, and the time-indexing rule every edit relies on. Read before generating, transcribing or cutting any speech.",
-      "content_sha256": "e6abe08cfcd6ea4191a89ced1baa223fd09fe339f54a400c83a5a55aeec37043",
+      "content_sha256": "220431698979030666730821b7fb0c010689ea22f3b95db7274db676eacdd875",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "16f217ae89ce0d9393532794be3725e0596d12deec744e19d73b06399d372f53"
+          "sha256": "c3d3e541ee16279f79fabdddee7370c0fed469c6042d18b34c5dfd89187d9c67"
+        },
+        {
+          "path": "reference/audio-performance-prompting.md",
+          "sha256": "5b2bf907a883e7c744575ba40b9c94663aa960623064688b443b778d1e7e2b0c"
         },
         {
           "path": "reference/elevenlabs-v3-audio-tags.md",
@@ -168,7 +172,7 @@
         },
         {
           "path": "reference/gemini-tts.md",
-          "sha256": "6b2a0fefd09d2fee0687da087bfa541617b3ab69745e2cdcab48de61c82b5a4e"
+          "sha256": "df4dc4e2dcb0d19a40533941b26d413884750119ab3569e8582aec291e39cf8c"
         },
         {
           "path": "reference/seed-audio.md",
@@ -176,7 +180,7 @@
         },
         {
           "path": "reference/suno-speech.md",
-          "sha256": "450dfe2701dbb243ba2117d5cf0609ef40d2c4041d0ecf6a1950f6a5d32d15e1"
+          "sha256": "994215d64eec6efa4095a728899b68c3be119c4c4b56a3244fbe5bf577a9735e"
         }
       ]
     },
@@ -243,11 +247,11 @@
     {
       "name": "pr0ta-hybrid",
       "description": "PR0TA hybrid production: keep real live-action footage or a 3D world and regenerate the rest. Background replacement, set extension, sky and time-of-day swaps, and relighting of plates with Seedance 2.5 edits that keep the actors' performances or with Beeble SwitchX; green screen and mattes (BiRefNet, alpha); angle-matched reference plates; Marble 3D worlds, scans, and camera takes as structure; Hybrid Studio shots and edited hybrid sequences in Post. Read when a shot starts from a plate, footage, a matte, or a world.",
-      "content_sha256": "02f479a27c587b6a6ba1b52088105f171718495959779d054dc85e495df5fd62",
+      "content_sha256": "686227effe959e931305f460f3b67697abb1248e5182cf5d6d4ddd25c6f92eb5",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "30c4124d2cbc08810810f8360eba63f7eddc75ef267faea694305968c3260261"
+          "sha256": "7e9553ea52649de6d171f8c2a9eb3614be43914bb8deb1d2a8df32ac3481fbe9"
         },
         {
           "path": "reference/camera-solving.md",
@@ -264,6 +268,10 @@
         {
           "path": "reference/hybrid-shot-studio.md",
           "sha256": "6aa5c09a6fc9460e1cc9e6026a51df11036df9617f4e1708cb30a478a21d7911"
+        },
+        {
+          "path": "reference/layout-and-lipsync.md",
+          "sha256": "198418c63eea2f694a506bac9f7820044daf2f528057326b92f68b05b828ef74"
         },
         {
           "path": "reference/matte-and-alpha.md",
@@ -298,15 +306,27 @@
     {
       "name": "pr0ta-image",
       "description": "PR0TA image generation and editing: key frames, reference stills, character sheets (face turnaround, outfit, full-body), posters, title cards and flash cards, storyboard frames, product and location stills, prompt edits, inpaint and outpaint, background removal, relighting, upscale and restoration, image uploads, fan-out for hard text shots, and real, scannable QR codes with a scan check. Read when generating, editing, uploading, or choosing image models.",
-      "content_sha256": "f5fd2f44e4ba2c8e9a6c1f6dd15588d3532d5f877a928cd1e1ee379423d4917b",
+      "content_sha256": "7ab7e61661c89150ad7412a5496c5ae9596f223072d685b849674f76c5a794e3",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "7610c0132ac779faa248c90fc853d4d193e72ce8519828b49a1c79417c2013e5"
+          "sha256": "589c0ec63d0bcfc87004d30e46188b834b3f4f6e1fb5b6785859edeaea803519"
+        },
+        {
+          "path": "reference/mesh-and-expansion.md",
+          "sha256": "b1e2f5ad9a889de72862236775ad3341ef21228d75a3b4781ebf2722fa27c570"
+        },
+        {
+          "path": "reference/muse-image-2.md",
+          "sha256": "59f9f69c83a76ce26551a52fca99fafb6999bd9fc28a73ed9877f49d508babaa"
         },
         {
           "path": "reference/nano-banana-3.md",
           "sha256": "134340730f406bf1c9b9cf2ea835f230d9f6f9631556e78cb1f319e2b94ab23e"
+        },
+        {
+          "path": "reference/priority-image-prompting.md",
+          "sha256": "a58df97700501a8477d916b72dddfac618ee7ad19984970e14673a62d156174f"
         },
         {
           "path": "reference/qr-codes.md",
@@ -316,12 +336,12 @@
     },
     {
       "name": "pr0ta-music",
-      "description": "PR0TA music and sound design: score, soundtrack, underscore, ambient beds, stingers and songs with lyrics; spotting and cue sheets, themes and the score bible; Suno v6 prompting (style text, section tags, exclusions, Cover, Extend, Sounds, singing voices); sound effects (SFX), foley and ambience; composition plans and section editing; beat analysis for beat sync and hit points; stem separation (isolate vocals, drums, bass) from a mixed track. Read before generating, analyzing or placing any non-speech audio.",
-      "content_sha256": "ff68a5b9bc07661e8012358f3bce11eff8f6bac6a60289d5e4d2a9b3aad23124",
+      "description": "PR0TA music and sound design: score, soundtrack, underscore, ambient beds, stingers and songs with lyrics; spotting and cue sheets, themes and the score bible; Suno v6.1 prompting (style text, section tags, exclusions, Cover, Extend, Sounds, singing voices); sound effects (SFX), foley and ambience; composition plans and section editing; beat analysis for beat sync and hit points; stem separation (isolate vocals, drums, bass) from a mixed track. Read before generating, analyzing or placing any non-speech audio.",
+      "content_sha256": "9a8b18ba8e87684b38a938eb9050e1843583236ed022a40a1e7ed44ec7e1847d",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "8c8ee4ca409c334a63cc8c145ae6f5f0acf6a7ea166c420a3c2ea5707066b762"
+          "sha256": "3b2ee23a803aae22069f0bd6861637c6c2f36b9df5f5112d5bd1800713752e77"
         },
         {
           "path": "reference/eleven-music.md",
@@ -333,7 +353,7 @@
         },
         {
           "path": "reference/suno-v6.md",
-          "sha256": "3d007bf614bdece3c06880774cdb198c27c40b1503bf20be502f0f652f042203"
+          "sha256": "bc09737a4eb6ddb1779fd3a3925f502392f5bb40e73f8d4659ace80b05021fb8"
         }
       ]
     },
@@ -378,11 +398,11 @@
     {
       "name": "pr0ta-prompting",
       "description": "PR0TA prompt writing for image, video, speech, music, 3D world, and humanoid motion generation: self-contained prompts, prompt bibles, reference binding and token syntax per model, camera and lighting language, on-screen text and title cards, key frames for image-to-video, video edit/extend prompts, storyboard prompts, negative-phrasing fixes, anti-patterns, and multi-shot consistency. Read before writing any generation prompt.",
-      "content_sha256": "f4981da3659a36f525751048965a8ed209fad54f72df4941f2dec4670b47c4b8",
+      "content_sha256": "a823f41631237e260c4551451a33709bd5772a0685ca61c1685ab052664c563e",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "3d519df5c34be369b0517785c12fd8c705083b05bf00af022afe40665731b910"
+          "sha256": "ccdbcc6c9991bc217f43c1afe7e6366a03cab689ad67c72fe1d719667256e109"
         },
         {
           "path": "reference/anti-patterns.md",
@@ -406,7 +426,7 @@
         },
         {
           "path": "reference/model-modality-guides.md",
-          "sha256": "104eebb1c5e9ea93a5d8bb2f4ac5285b215fa0413528023946063397c0e24ef3"
+          "sha256": "fd34998657de99acab8b3ffb3fd875bc2840085a9a1dad31c2aaddd19fe0f2ea"
         },
         {
           "path": "reference/motion-prompting.md",
@@ -463,11 +483,11 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "b0a7ded6f9948f1ab470ea2e65118419e12350770303c37ddacdcee98bdf1e7c",
+      "content_sha256": "9afde104097b4fc940508cc933669d3170f9077165eae835261407f03426eac1",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "3c0f0701a83b90d0d9f5e75048481dd3a02945cfb588c34243aa8161ce0405d2"
+          "sha256": "4148bf6eff953c0ff9bbadb1b6bc5aec4440a60aed2aceeb0ba8136f62b4147c"
         },
         {
           "path": "reference/cadence-repair.md",
@@ -480,6 +500,10 @@
         {
           "path": "reference/flux-3.md",
           "sha256": "0282a5253904f3c5d5a367857e0484b9d367a0d982ea1406947fce92f7e12c54"
+        },
+        {
+          "path": "reference/four-k-generation.md",
+          "sha256": "4e3f1d920003c860ca8e5ec5adb05b38f45a2041a12a221150caac567c77a2d1"
         },
         {
           "path": "reference/gemini-omni-flash-1.2.md",
@@ -495,11 +519,15 @@
         },
         {
           "path": "reference/hailuo-h3.md",
-          "sha256": "e43cca1ceec0e01b41c5b66164696a577716b4c17d6408fa0b38b8a74bad9be5"
+          "sha256": "0306c56516740b8e23046cef2190026b09aa2f421f16508ec40e239caaf0afcd"
         },
         {
           "path": "reference/happywan.md",
           "sha256": "82a9347e6a7dc3ecfd5cf52efba37b4b9c6004059199c534897eb738efd150b1"
+        },
+        {
+          "path": "reference/kling-4.5-pixverse-v7.md",
+          "sha256": "a02618567e0c132ec69314dbdda59f2cc4611844da58db7a25083d0bd161f748"
         },
         {
           "path": "reference/kling-prompting.md",
@@ -512,6 +540,10 @@
         {
           "path": "reference/motion-transfer.md",
           "sha256": "5a4e7e293ccb2c6fca578c0e42a895b69ef1e62e65d5711698370e3944ca6712"
+        },
+        {
+          "path": "reference/muse-video-2.md",
+          "sha256": "e59f09bf5f64743e7c78e557e4255ffced9ff6f13db1d49131a1f3cfd9523061"
         },
         {
           "path": "reference/native-audio.md",
@@ -544,6 +576,10 @@
         {
           "path": "reference/seedance-2.5.md",
           "sha256": "105b111bd778108a42fb3cdfafcb659d898d34ea044b51cf87da313b6c51e571"
+        },
+        {
+          "path": "reference/seedance-2.6.md",
+          "sha256": "3634edea19bd42e8cfcc9183dca107dadf9f88b344ff01010bf6d95c11e7d172"
         },
         {
           "path": "reference/seedance-global-storyboard.md",

@@ -5,6 +5,8 @@ description: "PR0TA hybrid production: keep real live-action footage or a 3D wor
 
 # PR0TA Hybrid Production
 
+See `reference/layout-and-lipsync.md` for LTX layout rendering, AlphaGen and Descript lip sync.
+
 Hybrid production keeps something real and regenerates the rest. The plate's performance, the scan's geometry, or the Marble world's layout stays authoritative; a model paints the background, the lighting, or the missing angle around it. This is a different discipline from the generative workflows in `pr0ta-video` and `pr0ta-image`: the inputs are plates, mattes, and passes, the risk is identity and edge drift instead of prompt adherence, and the QC gate is a frame-by-frame compare against the source.
 
 Read `pr0ta` first for the production hub, then this skill for any shot that starts from footage or a world. Fully generative shots stay in `pr0ta-video`; this skill covers the plate-based exceptions.

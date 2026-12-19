@@ -1,24 +1,21 @@
-# Suno v6 on PR0TA
+# Suno v6.1 on PR0TA
 
-Read this before writing any request for a Suno route (`muapi/suno-v6`, `muapi/suno-v6-wild`,
-`muapi/suno-v6-mini`). Facts marked **(probed)** were measured on PR0TA's own Suno route; the
-rest is Suno's documentation or widely reproduced community practice. Suno publishes no tag
-specification: tags and descriptors are strong hints, not commands, so every cue is judged by
-measuring its takes, never by its prompt.
+Read this before writing a Suno music request. Facts marked **(probed)** were measured on the earlier v6 routing. Apply the same prompt structure to v6.1 and check actual duration, transitions, pronunciation and end behavior on the selected take.
 
 For what the music should do (spotting, cue types, hit points, themes, palettes), read
 `scoring-to-picture.md` first. This file is how to say it to Suno.
 
-## The three routes
+## Choose the route
 
 | Route | Use it for | Notes |
 |---|---|---|
-| `muapi/suno-v6` | Every keeper: score, songs, final cues | The most literal reading of the style text. |
-| `muapi/suno-v6-wild` | Exploring when v6 comes back flat, genre blends, alternate ideas | Strays further from the prompt. Take the idea it finds back to v6 (rewrite the style text from what you heard, or Cover the take on v6). |
-| `muapi/suno-v6-mini` | Cheap sketches, lyric and structure tests | **(probed)** Leaked a wordless choir into an instrumental and cut its ending off where v6 rang out cleanly. Never deliver a Mini take without checking it. |
+| `muapi/suno-v6.1` | Score, exact lyrics, duets, final cues | MuAPI `V6_1`, the closer-following current variant. |
+| `muapi/suno-v6.1-wild` | Alternate melodies, genre blends, arrangement exploration | MuAPI `V6_1_WILD`. For a controlled keeper, describe what worked and compare a v6.1 take or cover. |
+| `muapi/suno-v6-mini` | Quick sketches, lyric and structure tests | **(probed)** One instrumental grew a wordless choir and cut its ending short. Review the actual take. |
 
-All three cost the same per request and always return **two takes**; both are saved. Never
-pick between models by price.
+PR0TA saves both takes returned by MuAPI. Create, cover and extend use the selected music variant. The Sound operation still uses MuAPI's separate V5 request. Use an exact route when continuing a saved v6 project.
+
+Use short production cues next to the lyric section where they belong, such as `[Verse 1: quiet alto, close-miked]` or `[Final chorus: duet, second voice enters on line two]`. Keep each singer label consistent and test language-specific pronunciation and the clarity of the final section. Suno documents improved following for bracketed cues and MIDI in v6.1. Use MIDI only when the selected integration exposes it. [Suno v6.1 FAQ](https://help.suno.com/en/articles/15140993) · [MuAPI create contract](https://muapi.ai/playground/suno-create-music) · [MuAPI API schema](https://api.muapi.ai/openapi.json)
 
 ## What a request carries
 

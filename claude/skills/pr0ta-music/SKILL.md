@@ -1,6 +1,6 @@
 ---
 name: pr0ta-music
-description: "PR0TA music and sound design: score, soundtrack, underscore, ambient beds, stingers and songs with lyrics; spotting and cue sheets, themes and the score bible; Suno v6 prompting (style text, section tags, exclusions, Cover, Extend, Sounds, singing voices); sound effects (SFX), foley and ambience; composition plans and section editing; beat analysis for beat sync and hit points; stem separation (isolate vocals, drums, bass) from a mixed track. Read before generating, analyzing or placing any non-speech audio."
+description: "PR0TA music and sound design: score, soundtrack, underscore, ambient beds, stingers and songs with lyrics; spotting and cue sheets, themes and the score bible; Suno v6.1 prompting (style text, section tags, exclusions, Cover, Extend, Sounds, singing voices); sound effects (SFX), foley and ambience; composition plans and section editing; beat analysis for beat sync and hit points; stem separation (isolate vocals, drums, bass) from a mixed track. Read before generating, analyzing or placing any non-speech audio."
 ---
 
 # PR0TA Music and Sound Effects

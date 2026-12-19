@@ -59,19 +59,19 @@ See both routes in `reference/photographed-plate-case.md`.
 
 Use these only when the user asks for the capability; they are not a ranking.
 
-- **Trained character identity tokens:** Seedance 2.0 Omni is the only route with `character_id` / `character_ids[]`; the Seedance 2.0 family is the one with positional `@image1`/`@video1`/`@audio1` binding.
+- **Trained character identity tokens:** Seedance 2.0 Omni accepts `character_id` and `character_ids[]`. Seedance 2.0 and the documented Fal and MuAPI Seedance 2.6 reference routes support positional media mentions.
 - **Elements, `camera_control`, `voice_ids[]`, custom multi-shot arrays:** Kling routes only.
 - **Scripted camera trajectory from one image:** `minimax/h3-max/multi-angle/image-to-video` follows 2–12 camera keyframes (normalized time, azimuth, elevation, distance) around a frozen or animated scene.
 - **Images pinned to exact frame positions:** FLUX 3 keyframes (1–10 images on a 24 fps timeline); FLUX 3 also has a Draft→Enhance lifecycle.
-- **Single takes up to 30 seconds:** Seedance 2.5 routes (4–30 s) and Wan 3.0 / Prime (2–30 s).
-- **HappyWan audiovisual drafts and longer takes:** Fal offers 2–45 seconds, 480p–1080p, optional audio, first or last frames, mixed references, source-length edits and new-segment extension. Seedance 2.5 stays first in the pins. Quote input video as well as output on reference, edit and extend. See [HappyWan](reference/happywan.md).
+- **Single takes up to 30 seconds:** Seedance 2.6 and Muse Video 2 (4–30 s) and Wan 3.0 / Prime (2–30 s).
+- **HappyWan audiovisual drafts and longer takes:** Fal offers 2–45 seconds, 480p–1080p, optional audio, first or last frames, mixed references, source-length edits and new-segment extension. Quote input video as well as output on reference, edit and extend. See [HappyWan](reference/happywan.md).
 - **Lower-cost 480p/720p iterations:** use Seedance 2.5 Flash on ModelArk. See `reference/seedance-2.5-prompt-craft.md` for reference and delivery choices.
 - **Audio owns the timing:** LTX 2.5 audio-to-video builds picture around a required source track; lip-sync routes animate a still or clip to finished dialogue.
 - **Performance transfer from a driving video:** motion-control routes; read `reference/motion-transfer.md`.
-- **Native 4K:** BytePlus ModelArk Seedance 2.5 (explicit per-request approval when pricing is unknown), fal Seedance 2.5 standard/US, Gemini Omni Flash 1.2 (`4k`), and Kling V3/O3 4K routes. BytePlus and fal also finish native 480p drafts at 4K; MuAPI completes saved drafts at 1080p or 4K on its resolution-selectable routes. Read `reference/draft-to-final.md`.
-- **Colour-critical 10-bit 1080p or MOV 4:4:4:** the BytePlus ModelArk Seedance 2.5 routes (`byteplus/seedance-2.5` and its image-to-video, first/last, edit, and extend task routes).
-- **Seedance 2.5 provider:** when you choose a Seedance 2.5 route yourself, BytePlus ModelArk (`byteplus/seedance-2.5*`, `resolution` 480p/720p/1080p) is the default: it costs less per second than MuAPI up to 1080p. A reference or driving video that may show a real person is refused by ModelArk and rendered on MuAPI automatically at the same resolution (no resubmit). Use the curated BytePlus or fal routes for native 4K (BytePlus with unknown pricing requires the person to approve each exact paid request). Keep MuAPI for its 4K generation, Spicy/International, and motion-control routes, and Seedance 2.0 Omni for Seedance Characters. A model the user named or `models_preferred` resolved is used as given. Read `reference/seedance-2.5.md` → "Provider Choice".
-- **Many reference images with tagged roles:** Grok Imagine Video 1.5 reference-to-video (1–7 images tagged `<IMAGE_0>`…), Seedance 2.5 Omni (up to 30 images, 10 videos, 10 audios).
+- **4K delivery:** use the [4K generation guide](reference/four-k-generation.md) to resolve an exact output route for Seedance 2.6, FLUX 3.1, Kling, Gemini Omni, Veo, LTX, HappyWan Prime, Vidu or Pika Flex. For H3 Max, follow its direction and reference guide and plan a separate upscale if the requested route tops out below 4K.
+- **Colour-critical 10-bit 1080p or MOV 4:4:4:** the BytePlus ModelArk Seedance 2.6 routes at 1080p and 4K. Check the selected route for MOV and delivery codec.
+- **Existing Seedance 2.5 workflows:** use the original provider for a saved draft and consult [the 2.5 guide](reference/seedance-2.5.md) for Flash, 480p and motion-control contracts.
+- **Many reference images with tagged roles:** Fal Seedance 2.6 reference-to-video (up to 30 images, 10 videos and 10 audio clips) or Grok Imagine Video 1.5 reference-to-video (1–7 images tagged `<IMAGE_0>`…).
 
 ## Model References
 
@@ -79,6 +79,9 @@ Route by the resolved `model_id`:
 
 | Resolved model id | Read |
 |---|---|
+| `bytedance/seedance-2.6/*`, `byteplus/seedance-2.6-*`, `muapi/seedance-2.6-*` | `reference/seedance-2.6.md` |
+| `meta/muse-video-2/*`, `muapi/muse-video-2-*` | `reference/muse-video-2.md` |
+| `kling/v4.5-preview/*`, `muapi/kling-4.5-*`, `muapi/pixverse-v7-*` | `reference/kling-4.5-pixverse-v7.md` |
 | `muapi/seedance-2.5-*`, `byteplus/seedance-2.5` | `reference/seedance-2.5.md` and `reference/seedance-2.5-prompt-craft.md` (writing); for songs and sung performance also `reference/seedance-2.5-sync-sound.md` |
 | `muapi/seedance-2-*`, `muapi/sd-2-vip-*` (Seedance 2.0) | `reference/seedance-omni.md`; for storyboard chunks with a global visual bible also `reference/seedance-global-storyboard.md` |
 | `muapi/wan3.0-*`, `alibaba/wan-3.0-prime/*` | `reference/wan-3.0.md` |
@@ -154,7 +157,7 @@ Input orientation does not guarantee output orientation. Always set `aspect_rati
 
 - **Character references:** for each character in frame send the face sheet, the portrait and the outfit sheet as separate references, plus the full-body sheet in wide shots when the route has slots; on a tight budget the body sheet goes first, then the portrait, never the face sheet. Name each one's job in the prompt and describe the scene's own setting and light (`pr0ta-consistency` → "Face and Outfit Sheets").
 - **Shots within a scene:** generate a scene's shots in order and chain them. When the resolved model accepts reference videos (check `models_get_defaults` or `reference/video-reference-field-matrix.md`), pass the previous shot's circled take from the same scene as a continuity reference video, and say in the prompt what it carries (wardrobe, props, lighting, screen direction, where the characters stand) and that it is not footage to repeat. Wait for that take before submitting the next shot. Do not chain across a scene boundary; a new scene starts from its own references, so separate scenes can render in parallel.
-- **Storyboard chunks:** the Queue's sequence items render on Seedance 2.5 via BytePlus ModelArk by default (30 s per chunk, plain-language references). A chunk stays on Seedance 2.0 VIP Omni (15 s) when its shots agree on it, when the project has Seedance Characters, or when its own finalized prompt uses positional `@image` tokens; plain MuAPI Seedance 2.5 shots chunk on ModelArk at their route's resolution, intl/spicy/4K shots on MuAPI. For the Seedance 2.0 chunks: one approved global visual bible plus one chronological sheet per chunk. Use `storyboard_chunks_list`, `storyboard_reference_sheet_generate`, `tasks_get`, and `storyboard_reference_sheets_list`, and select an approved sheet before dispatch. Read `reference/seedance-global-storyboard.md`.
+- **Storyboard chunks:** the Queue's new sequence items default to Seedance 2.6 via BytePlus ModelArk (30 s per chunk, plain-language references). Saved sequence models and matching shot selections take precedence. A chunk stays on Seedance 2.0 VIP Omni (15 s) when its shots agree on it, when the project has Seedance Characters, or when its own finalized prompt uses positional `@image` tokens; plain MuAPI Seedance 2.5 shots chunk on ModelArk at their route's resolution, intl/spicy/4K shots on MuAPI. For the Seedance 2.0 chunks: one approved global visual bible plus one chronological sheet per chunk. Use `storyboard_chunks_list`, `storyboard_reference_sheet_generate`, `tasks_get`, and `storyboard_reference_sheets_list`, and select an approved sheet before dispatch. Read `reference/seedance-global-storyboard.md`.
 - **Long generations:** See `reference/seedance-global-storyboard.md` for sequence references, continuity and patch renders.
 - **Kling multi-shot:** up to 5 (V3) or 6 (O3) cuts in one generation with shared Elements. Its shot labels and `@Image1` / `@ElementN` tokens are not interchangeable with Seedance. Read `reference/kling-prompting.md`.
 - **Continuing a Seedance 2.0 clip:** Omni Reference with the previous clip as `@video1` is reference-guided continuation. MuAPI's provider-native 2.0 extension routes need the original provider `request_id` and are not in the unified catalog; see `reference/seedance-omni.md`.
