@@ -12,6 +12,14 @@ For Nano Banana Pro, build a coherent art direction brief with the intended visu
 
 [Google Nano Banana 3 best practices](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices) · [Google Nano Banana Pro prompting](https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/) · [Fal Pro edit](https://fal.ai/models/fal-ai/nano-banana-pro/edit/api)
 
+## Nano Banana 2.1 Edit on Fal
+
+Name the edit plate and identify each attachment by its role. Use an optional PDF for specific pages, layouts or brand rules and an optional video for a particular moment or visual detail. Still images are optional when either context input is present. Fal accepts one PDF and one video of up to 15 MB each, with a separate YouTube URL option for video. Specify which details to carry through from the plate or context and name the single visual deliverable.
+
+Put durable style and output constraints in `system_prompt` and the requested change in `prompt`. Each supports up to 50,000 characters. Start with `thinking_level: "medium"` and compare `"high"` on a crowded composition or a reference reconciliation problem. Set `num_images` from 1 to 4, and use `limit_generations` to restrict each round of prompting to one result. Inspect the returned `usage` for input, reasoning/text output, image output, and USD list price. [Fal Nano Banana 2.1 Edit](https://fal.ai/models/google/nano-banana-2.1/edit/api)
+
+> Use the uploaded still as the composition. Repaint only the sign above the entrance using the type and palette on page 3 of the PDF. Match the baseline to the existing sign. Preserve the glass reflections and the storefront lettering.
+
 ## GPT Image 2.6 Flare and Sunburst
 
 Compare Flare for fast look exploration and Sunburst for difficult layout, detail or edits. Hold prompt, dimensions, references and render quality fixed when comparing variants. In Fal's API, `reasoning_effort` controls planning and `quality` controls rendering detail. Hold render quality fixed when diagnosing layout, and hold reasoning fixed when diagnosing texture or small type. Use a numbered object-and-label list and stated spatial relationships for diagrams. Ground a graphic in literal labels and shapes.

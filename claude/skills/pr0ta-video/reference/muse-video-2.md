@@ -6,6 +6,10 @@ offers equivalent creation modes and lower-priced text/reference routes.
 Check the selected route's settings. Both providers document 720p video with
 sound. The generation routes support 4–30 seconds.
 
+Fal accepts up to 31,964 prompt characters for Image to Video and 32,000
+for Text to Video, Reference to Video, Edit, and Continue. Keep a scene brief
+as short as the action and sound allow. [Fal Image to Video API](https://fal.ai/models/meta/muse-video-2/image-to-video/api)
+
 - **Text to video**
   Brief the scene with cast, setting, blocking, texture,
   camera and sound. For multiple shots, give each a time span and call out

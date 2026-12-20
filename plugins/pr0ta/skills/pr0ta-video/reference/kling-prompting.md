@@ -164,11 +164,10 @@ For a selected V3/O3 multi-shot route, several camera cuts share one generated v
 
 **Shot limits and duration:**
 
-- **Kling V3 Pro:** up to **5 shots** per generation. Each `multi_prompt[].prompt` is limited to **512 characters**, independently of the main prompt limit. Shorten an overlong shot before quoting or submitting; PR0TA refuses it rather than truncating it.
-- **Kling O3 Pro:** up to **6 camera cuts** per generation.
-- **Total duration across all shots: up to 15 seconds.** Sum of per-shot durations cannot exceed 15s.
-- Individual shot durations are explicitly set per shot. A two-shot generation might be 5s + 5s or 3s + 7s — you choose.
-- **All narrative lives in the shot array** when multi-prompt mode is active; leave the main prompt empty.
+- Fal offers `multi_prompt` on O3 Pro and O3 4K text, image, and reference generation, and on V3 Standard, Pro, and 4K text and image generation. Confirm availability for the selected endpoint.
+- Keep each shot prompt within **512 characters**, including any Element binding. Shorten overlong shots before quoting or submitting. Plan up to five shots for V3 Pro and six for O3 Pro.
+- Give each shot a whole-second duration from 1 to 15 seconds. The shots must total **3–15 seconds**. A two-shot generation might be 3s + 7s.
+- Put the full sequence in `multi_prompt` with `shot_type: "customize"`, leave the main `prompt` empty, and omit the end image. Use a single `prompt` with `shot_type: "intelligent"` for provider-directed cuts. [Fal O3 reference API](https://fal.ai/models/fal-ai/kling-video/o3/4k/reference-to-video/api)
 
 **API shape (the contract):**
 
@@ -181,7 +180,6 @@ For a selected V3/O3 multi-shot route, several camera cuts share one generated v
   "start_image_asset_id": "uuid-of-uploaded-image",
   "element_ids": ["element-uuid-1", "element-uuid-2"],
   "aspect_ratio": "16:9",
-  "cfg": 0.5,
   "multi_prompt": [
     {
       "prompt": "Wide establishing shot. @Element1 stands at the edge of a rain-soaked rooftop at dusk, backlit by neon signs. Camera holds steady. Shallow depth of field, cinematic.",

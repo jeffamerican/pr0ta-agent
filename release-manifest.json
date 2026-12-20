@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "skills_version": "6.24.21",
-  "released_at": "2026-12-18",
-  "source_revision": "v6.24.21",
-  "minimum_platform_version": "1.29.100",
+  "skills_version": "6.24.22",
+  "released_at": "2026-12-20",
+  "source_revision": "v6.24.22",
+  "minimum_platform_version": "1.29.101",
   "distribution_repository": "https://github.com/jeffamerican/pr0ta-agent",
   "mcp_endpoint": "https://app.pr0ta.com/api/mcp/mcp",
   "documentation_url": "https://www.protafilmmaker.com/downloads/skills/",
@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07691-hod",
-  "bundle_sha256": "d449120a3161551d881573c9107827b6833658daca90c9c5230d2d3ac913f3fb",
+  "platform_revision": "pr0ta-platform-07697-gup",
+  "bundle_sha256": "b55fa4be2b6123b7ee9aa39f76e73c448b2d27fb6e09a1d687d64032eb9aa1c2",
   "skills": [
     {
       "name": "pr0ta",
@@ -156,7 +156,7 @@
     {
       "name": "pr0ta-audio",
       "description": "PR0TA speech and voice: narration, voiceover, dialogue and scene dialogue takes (text-to-speech), voice clone, voice design, voice changer (speech-to-speech), lip sync audio, transcription, word timing, subtitles, and the time-indexing rule every edit relies on. Read before generating, transcribing or cutting any speech.",
-      "content_sha256": "220431698979030666730821b7fb0c010689ea22f3b95db7274db676eacdd875",
+      "content_sha256": "bf3493d3faa1a63568439fa91086b9d5bfd9677f57b02ffcfda8e95fbcd4d550",
       "documents": [
         {
           "path": "SKILL.md",
@@ -164,7 +164,7 @@
         },
         {
           "path": "reference/audio-performance-prompting.md",
-          "sha256": "5b2bf907a883e7c744575ba40b9c94663aa960623064688b443b778d1e7e2b0c"
+          "sha256": "e2ffda2b643eaea729458b4e690f5202e87cf3ed0e951cc4309ec3accfb01878"
         },
         {
           "path": "reference/elevenlabs-v3-audio-tags.md",
@@ -306,7 +306,7 @@
     {
       "name": "pr0ta-image",
       "description": "PR0TA image generation and editing: key frames, reference stills, character sheets (face turnaround, outfit, full-body), posters, title cards and flash cards, storyboard frames, product and location stills, prompt edits, inpaint and outpaint, background removal, relighting, upscale and restoration, image uploads, fan-out for hard text shots, and real, scannable QR codes with a scan check. Read when generating, editing, uploading, or choosing image models.",
-      "content_sha256": "7ab7e61661c89150ad7412a5496c5ae9596f223072d685b849674f76c5a794e3",
+      "content_sha256": "7cee51ed2f56d981bfe265e5aaefae713bff6776817b6f11488675fa1f6eb6e8",
       "documents": [
         {
           "path": "SKILL.md",
@@ -326,7 +326,7 @@
         },
         {
           "path": "reference/priority-image-prompting.md",
-          "sha256": "a58df97700501a8477d916b72dddfac618ee7ad19984970e14673a62d156174f"
+          "sha256": "ca2e0910576fc0b9d124614e975d083e710a15bf45bdbfb00a7eb76dc21d9502"
         },
         {
           "path": "reference/qr-codes.md",
@@ -483,7 +483,7 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "9afde104097b4fc940508cc933669d3170f9077165eae835261407f03426eac1",
+      "content_sha256": "ee0411f44698139aeece97abf8e7ed2647f6947d2481f5406c65706042872ae5",
       "documents": [
         {
           "path": "SKILL.md",
@@ -531,7 +531,7 @@
         },
         {
           "path": "reference/kling-prompting.md",
-          "sha256": "1481a013a9f68898d495ff0cd0fb7dee1e4f29523635fc4adcfcec4a3fc23449"
+          "sha256": "84e2084a320ab3bf4e1872913cf6aeb58af233dd8be42bd8b4d148852a3ee447"
         },
         {
           "path": "reference/ltx-2.5.md",
@@ -543,7 +543,7 @@
         },
         {
           "path": "reference/muse-video-2.md",
-          "sha256": "e59f09bf5f64743e7c78e557e4255ffced9ff6f13db1d49131a1f3cfd9523061"
+          "sha256": "8ebc04a63c2178f0d9db79c3e569c1d4009357cf440d8d3be99802625502b0df"
         },
         {
           "path": "reference/native-audio.md",
