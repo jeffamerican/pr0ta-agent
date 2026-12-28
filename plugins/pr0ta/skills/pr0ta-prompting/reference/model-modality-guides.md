@@ -5,7 +5,7 @@ Choose the guide for the exact model and operation.
 ## Required Routing Order
 
 1. Resolve the exact `model_id`: the user's named model, else `models_preferred(modality=...)`, else a choice from `models_list(modality=...)` (see `pr0ta-image` and `pr0ta-video`).
-2. Identify the operation, such as video generation from references, editing a plate, or directing speech.
+2. Identify the operation. Video routes include T2V, I2V, audio-to-video, first/last frame, Omni/reference, seamless loops and source edits.
 3. Apply only the matching row below. Do not transfer tokens, section grammar, negative-prompt behavior, or reference semantics across models or routes.
 4. Query `models_get_defaults` before building the payload. This reference controls prompt writing, not the live endpoint schema.
 5. When a deep reference is named, read it before producing the final provider prompt.
@@ -74,7 +74,7 @@ For dialogue, define stable speaker IDs and use `<d>[Language] exact words</d>`.
 
 Official sources: [H3 base prompt guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md), [H3 reference guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md).
 
-H3 Max has separate Fal T2V, I2V, Multi-Angle, lip-sync, and R2V IDs. Its R2V route binds literal `Image 1`, `Video 1`, and `Audio 1` roles, accepts 12 files, and requires `balanced` or `quality` prompt expansion. Multi-Angle takes a structured `camera_trajectory`; its prompt describes only subject motion (a blank prompt freezes the scene). Do not copy fixed-2K H3 fields into H3 Max.
+H3 Max has separate Fal T2V, I2V, loop, Multi-Angle, lip-sync and R2V IDs. For a loop, direct a single repeating movement that returns to its opening pose. Standard T2V, I2V and R2V default to `balanced` expansion and generated audio. R2V binds literal `Image 1`, `Video 1` and `Audio 1` roles across up to 12 files. Multi-Angle takes a structured `camera_trajectory`; its prompt describes only subject motion (a blank prompt freezes the scene). Do not copy fixed-2K H3 fields into H3 Max.
 
 ### FLUX 3
 
@@ -120,6 +120,10 @@ Deep reference: `pr0ta-video/reference/wan-3.0.md`.
 Wan generates audio by default. MuAPI routes use `enable_audio: bool` and `thinking_mode`; Fal-native `alibaba/wan-3.0-prime/*` routes use `audio`, `enable_thinking: bool`, and `enable_prompt_expansion: bool`. Their reference array names also differ. Standard and Prime share the same natural-language prompting approach, but payload fields must come from the selected provider schema. Wan 3.0 is a native typography candidate: quote exact copy, describe its design/motion/hold, and inspect every frame. Never use `@imageN`, `@videoN`, `@audioN`, `@ElementN`, character-token syntax, or an invented negative-prompt field. Treat exact dialogue and lip sync as take-level QC, not a guarantee.
 
 Official sources: [MuAPI Wan 3.0](https://muapi.ai/wan-3), [Wan 3.0 T2V](https://muapi.ai/playground/wan3.0-text-to-video), [Wan 3.0 I2V](https://muapi.ai/playground/wan3.0-image-to-video), [Wan 3.0 R2V](https://muapi.ai/playground/wan3.0-reference-to-video). Alibaba's [Wan prompt guide](https://www.alibabacloud.com/help/en/model-studio/text-to-video-prompt) supports the family-level entity/scene/motion, I2V motion/camera, and sound-direction techniques, but its multi-shot and reference syntax currently name Wan 2.6/2.7 rather than Wan 3.0.
+
+### Kling 4.5 Preview Reference Video
+
+Use `kling/v4.5-preview/reference-to-video` on Fal for one to nine stills. Bind `@Image1` through `@Image9` in the final upload order. Name what each contributes, then describe action and camera movement. The [Kling 4.5 guide](../../pr0ta-video/reference/kling-4.5-pixverse-v7.md) covers drafts and finishing.
 
 ### Kling 4 Video
 

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "skills_version": "6.24.22",
-  "released_at": "2026-12-20",
-  "source_revision": "v6.24.22",
-  "minimum_platform_version": "1.29.101",
+  "skills_version": "6.24.23",
+  "released_at": "2026-12-27",
+  "source_revision": "v6.24.23",
+  "minimum_platform_version": "1.29.104",
   "distribution_repository": "https://github.com/jeffamerican/pr0ta-agent",
   "mcp_endpoint": "https://app.pr0ta.com/api/mcp/mcp",
   "documentation_url": "https://www.protafilmmaker.com/downloads/skills/",
@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07697-gup",
-  "bundle_sha256": "b55fa4be2b6123b7ee9aa39f76e73c448b2d27fb6e09a1d687d64032eb9aa1c2",
+  "platform_revision": "pr0ta-platform-07724-qol",
+  "bundle_sha256": "38858d9dfbd6b43b7064f8016875f1a8d856f7d22bb322f4908ac8f199b1e776",
   "skills": [
     {
       "name": "pr0ta",
@@ -306,11 +306,11 @@
     {
       "name": "pr0ta-image",
       "description": "PR0TA image generation and editing: key frames, reference stills, character sheets (face turnaround, outfit, full-body), posters, title cards and flash cards, storyboard frames, product and location stills, prompt edits, inpaint and outpaint, background removal, relighting, upscale and restoration, image uploads, fan-out for hard text shots, and real, scannable QR codes with a scan check. Read when generating, editing, uploading, or choosing image models.",
-      "content_sha256": "7cee51ed2f56d981bfe265e5aaefae713bff6776817b6f11488675fa1f6eb6e8",
+      "content_sha256": "b2d0af426fe9652fda7ed321e6fe5886820abc841b6d6028eca9834d04c92874",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "589c0ec63d0bcfc87004d30e46188b834b3f4f6e1fb5b6785859edeaea803519"
+          "sha256": "d402cfae5993ec20313885ca81edda0dddee7b45455d28685becd4981f0c6f03"
         },
         {
           "path": "reference/mesh-and-expansion.md",
@@ -398,7 +398,7 @@
     {
       "name": "pr0ta-prompting",
       "description": "PR0TA prompt writing for image, video, speech, music, 3D world, and humanoid motion generation: self-contained prompts, prompt bibles, reference binding and token syntax per model, camera and lighting language, on-screen text and title cards, key frames for image-to-video, video edit/extend prompts, storyboard prompts, negative-phrasing fixes, anti-patterns, and multi-shot consistency. Read before writing any generation prompt.",
-      "content_sha256": "a823f41631237e260c4551451a33709bd5772a0685ca61c1685ab052664c563e",
+      "content_sha256": "4dda9d7715aec0750045743c05c28f6687ae8466f39ef183f3a3887bddeff865",
       "documents": [
         {
           "path": "SKILL.md",
@@ -426,7 +426,7 @@
         },
         {
           "path": "reference/model-modality-guides.md",
-          "sha256": "fd34998657de99acab8b3ffb3fd875bc2840085a9a1dad31c2aaddd19fe0f2ea"
+          "sha256": "fb824970e03570673de48e40641fa7d5dada7c644fe8003529d49daeacb03329"
         },
         {
           "path": "reference/motion-prompting.md",
@@ -483,11 +483,11 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "ee0411f44698139aeece97abf8e7ed2647f6947d2481f5406c65706042872ae5",
+      "content_sha256": "2d853850cec073e1c53252375fa7ef10aae120f26fac1656f75470d5bbf5b5d2",
       "documents": [
         {
           "path": "SKILL.md",
-          "sha256": "4148bf6eff953c0ff9bbadb1b6bc5aec4440a60aed2aceeb0ba8136f62b4147c"
+          "sha256": "cdde8faa73052c368fc35a63178a4253f8f87c74f2c2b29e735836d7de855a4e"
         },
         {
           "path": "reference/cadence-repair.md",
@@ -519,7 +519,7 @@
         },
         {
           "path": "reference/hailuo-h3.md",
-          "sha256": "0306c56516740b8e23046cef2190026b09aa2f421f16508ec40e239caaf0afcd"
+          "sha256": "4fe9c8b78a30864458024ea2184c1beafb4767144b88b85f39fd2e032e0de858"
         },
         {
           "path": "reference/happywan.md",
@@ -527,7 +527,7 @@
         },
         {
           "path": "reference/kling-4.5-pixverse-v7.md",
-          "sha256": "a02618567e0c132ec69314dbdda59f2cc4611844da58db7a25083d0bd161f748"
+          "sha256": "f040b9b241e2fc8b83230c23ec11fbb8dbb9a1e5f8cc5580e27830116f4f6c11"
         },
         {
           "path": "reference/kling-prompting.md",
@@ -547,7 +547,7 @@
         },
         {
           "path": "reference/native-audio.md",
-          "sha256": "532f10e53cb7f6deaddfcc3418deb9067b1536d70a51cd02e3f8b53243a6affa"
+          "sha256": "f4aa1cd0c97d4a49bca5df8e368c28af66b2962f5fe1f08a6769089d6215532a"
         },
         {
           "path": "reference/photographed-plate-case.md",
@@ -591,7 +591,7 @@
         },
         {
           "path": "reference/video-reference-field-matrix.md",
-          "sha256": "b46a83aa9e4f787bcd15bc044cc0a41113d4f1cc36ea7f7e54c809a07a02ceb4"
+          "sha256": "93341f70a48105aaf474e0a5ee8cd7447f6d7767c747573a90eb7265c72d930e"
         },
         {
           "path": "reference/wan-3.0.md",

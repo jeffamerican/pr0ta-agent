@@ -19,16 +19,20 @@ Use this reference for H3 Max and H3 Max Turbo. Hailuo H3 Base entries below des
 | `fal-ai/minimax/hailuo-03/image-to-video` | An approved still must be frame zero | `prompt`, `image_url` | 5–15 seconds, fixed `2K`; output ratio follows the first image |
 | `fal-ai/minimax/hailuo-03/image-to-video` with `end_image_url` | The shot must also land on an approved final frame | first-frame inputs plus `end_image_url` | Prompt the observable bridge between frames |
 | `fal-ai/minimax/hailuo-03/reference-to-video` | Identity, style, motion, camera, voice, sound, rhythm, or a focused source-video edit comes from mixed references | `prompt` plus at least one image or video | Up to 9 images, 3 videos, 3 audios; fixed `2K`; `adaptive` or six fixed ratios |
-| `minimax/h3-max/text-to-video` | H3 Max should invent the full scene | `prompt`, `prompt_expansion_mode` | 5–15 seconds; `480P`, `768P`, or `1080P`; six aspect ratios |
-| `minimax/h3-max/image-to-video` | H3 Max should animate a supplied frame | `prompt`, opening image, `prompt_expansion_mode` | Optional `end_image_url`; output ratio follows the first image |
+| `minimax/h3-max/text-to-video` | H3 Max should invent the full scene | `prompt` | 0.92–15 seconds at `480P`, `768P`, or `1080P`; six aspect ratios |
+| `minimax/h3-max/image-to-video` | H3 Max should animate a supplied frame | `prompt`, opening image | 0.92–15 seconds. Optional `end_image_url`; output ratio follows the first image |
 | `minimax/h3-max/lip-sync/image-to-video` | An approved still must speak a finished soundtrack | `image_url`, `audio_url` | Audio 5–14.8 seconds; duration follows the clipped audio; `480P`, `768P`, `1080P`, or `2K`; no prompt field |
 | `minimax/h3-max/multi-angle/image-to-video` | One image should be filmed along a scripted camera path (orbit, dolly, crane) | `image_url`, `prompt_expansion_mode` (`balanced` or `quality`) | 5–15 seconds; `480P`, `768P`, or `1080P`; optional `camera_trajectory` of 2–12 keyframes; prompt optional |
-| `minimax/h3-max/reference-to-video` | Bind mixed continuity references and optional frame anchors | `prompt`, `prompt_expansion_mode`, at least one image, video, or frame anchor | 0.92–15 seconds at `480P`, `768P`, or `1080P`. Middle anchors require `480P` or `768P`. |
+| `minimax/h3-max/reference-to-video` | Bind mixed continuity references and optional frame anchors | `prompt`, at least one image, video, or frame anchor | 0.92–15 seconds at `480P`, `768P`, or `1080P`. Middle anchors require `480P` or `768P`. |
+| `minimax/h3-max/text-to-video/loop` | Create a seamless repeating shot | `prompt` | Choose a fixed duration and aspect ratio |
+| `minimax/h3-max/image-to-video/loop` | Return to the opening frame | `prompt`, `image_url` | The source sets the canvas |
 | `minimax/h3-max/extend-video` | Continue an existing shot | `prompt`, source video | 0.71–15 seconds of new footage. Up to three optional audio references. |
 
 Modes: the text-to-video routes use `txt_to_vid`; every image-to-video, multi-angle, and reference-to-video route uses `ref_to_vid`; the lip-sync route is generator `lipsync`. Extend uses `extend_video`. Confirm with `models_get_defaults(model_id).supported_modes`.
 
-H3 Max is a separate Fal contract, not a replacement identifier for H3. T2V/I2V `prompt_expansion_mode` is `disabled`, `balanced`, or `quality`; R2V requires `balanced` or `quality`. All default to `balanced`. PR0TA's I2V modality deliberately requires an image even though Fal can fall back to T2V when the raw endpoint omits it. Query live defaults before carrying fixed-2K H3 assumptions into H3 Max.
+On standard H3 Max text, image and reference generation, `prompt_expansion_mode` defaults to `balanced`. Choose `disabled` for exact prompt control or `quality` for more rewriting. Set `generate_audio=false` for silent output at the same cost. Leave it on for `target_audio_url` and request at least two seconds. PR0TA requires a starting image in the image workflow.
+
+For [text loops](https://fal.ai/models/minimax/h3-max/text-to-video/loop/api) or [image loops](https://fal.ai/models/minimax/h3-max/image-to-video/loop/api), direct one repeating motion with a stationary or steadily tracking camera. Choose exactly 2.125, 4.25, 6.375, 8.5, 10.625 or 12.75 seconds at `480P`, `768P` or `1080P`. Omit audio controls and end frames. Check the returned audio track and play the join twice.
 
 H3 Max Turbo adds `minimax/h3-max-turbo/text-to-video` and `minimax/h3-max-turbo/image-to-video`. Both generate 5–15 seconds at 480P/768P/1080P with native audio. The I2V route accepts optional `end_image_url` for first/last-frame work. Fal also publishes a [Turbo reference API](https://fal.ai/models/minimax/h3-max-turbo/reference-to-video/api). Check `models_list` for availability in PR0TA and use the exact selected route's contract.
 

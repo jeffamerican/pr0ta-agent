@@ -50,6 +50,8 @@ Use these when the user asks for a capability; they are not a ranking. Confirm e
 - **LoRA styles:** Qwen Image 2512 (LoRA) and Z-Image Turbo (LoRA) take up to 3 LoRA weights; find others with `models_list(search="lora")`.
 - **Relight or replace the world behind a subject while keeping its pixels:** Beeble SwitchX (Still). Read `pr0ta-hybrid`.
 
+For [Rodin V2.5](https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/api), select `fal-ai/hyper3d/rodin/v2.5` with generator `3d` and mode `image_to_3d`. Supply one to five consistent views in `image_urls`. The prompt is optional. Set `parameters.tier` explicitly for `Gen-2.5-Max`. The default is `Gen-2.5-High`. Choose GLB, USDZ, FBX, OBJ or STL via lowercase `geometry_file_format`. Quote again before enabling the paid `addons.high_pack` option.
+
 ## Submission Contract
 
 For a storyboard, altered keyframe, or angle-matched look plate, see

@@ -19,7 +19,8 @@ Send an audio field only when the selected route's `models_get_defaults` schema 
 
 - **Seedance 2.5 (MuAPI):** every route returns audio-bearing video. T2V, I2V, first/last, Omni, Spicy, and International expose no audio opt-out; Edit and Extend expose route-specific `generate_audio`.
 - **Seedance 2.5 on ModelArk (`byteplus/seedance-2.5`):** exposes `generate_audio`; `mov` output carries PCM audio. The catalog does not certify its audio, so inspect the file.
-- **Hailuo H3 and H3 Max (including Multi-Angle):** every video route returns native audio and exposes no sound toggle.
+- **H3 Max** standard text, image and reference routes on Fal default to `generate_audio=true`. Set it to `false` for a silent take at the same price. The two loop routes expose no audio switch. Verify the track on the returned asset.
+- **Hailuo H3 and H3 Max Multi-Angle** generate native audio without a sound toggle.
 - **FLUX 3 video:** native audio across the family. Generation schemas expose `generate_audio`, defaulting to `true`, so request silence explicitly; Draft Enhance preserves the draft's audio state and accepts no replacement audio prompt. Read `flux-3.md` for dialogue structure and the Draft lifecycle.
 - **LTX 2.5:** T2V and I2V return synchronized generated audio and expose `generate_audio`, defaulting to `true`. Audio-to-video carries the required source audio into the synchronized result and uses a narrower payload surface. Read `ltx-2.5.md` before sending A2V fields.
 - **Wan 3.0 / Prime:** T2V, I2V, and R2V generate synchronized audio by default through `enable_audio: true` on MuAPI routes (Fal-native Prime uses `audio`). Set `enable_audio: false` explicitly for silent output; standard and Prime share this contract.

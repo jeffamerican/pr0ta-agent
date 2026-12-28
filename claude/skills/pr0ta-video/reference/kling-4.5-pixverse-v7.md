@@ -9,6 +9,12 @@ describe the change and how the take lands. Quote short lines with a speaker
 and specify the desired ambient cues. Use elapsed times for a long scene and
 leave room for the subject's actions and lines to play.
 
+For [Fal Kling 4.5 reference video](https://fal.ai/models/kling/v4.5-preview/reference-to-video/api),
+select `kling/v4.5-preview/reference-to-video` with `ref_to_vid`. Send one to nine images in
+`image_urls` and assign each a role in order, such as “@Image1 crosses the courtyard in @Image2.”
+Use 3–45 whole seconds. Each side must be at least 300 pixels, with ratios from 2:5
+through 5:2 and at most 30 MB per file. Respect the returned `draft_expires_at` deadline.
+
 Choose 480p to review a reusable draft. Finish the accepted take at 1080p
 within 14 days. Use PR0TA's finish operation on the saved draft asset.
 Fal requires its returned `draft_id`; MuAPI requires its original

@@ -180,7 +180,7 @@ When a narration beat exceeds generation limits: split at a natural clause, exte
 
 ## Native Audio and Dialogue
 
-Audio controls are endpoint-specific. Send an audio field (`sound`, `audio`, `generate_audio`, or Wan's `enable_audio: bool`) only where the selected schema exposes it. A missing toggle does not mean silence: Seedance 2.5, H3, H3 Max, and Gemini Omni Flash 1.2 generation routes return audio-bearing video; MuAPI Wan uses `enable_audio: bool` while Fal Wan Prime uses `audio`; FLUX 3 and LTX 2.5 expose `generate_audio`. Read `reference/native-audio.md` and the model reference.
+Check the selected schema before sending any audio field. Standard Fal H3 Max text, image and reference routes expose `generate_audio`, as do FLUX 3 and LTX 2.5. MuAPI Wan uses `enable_audio` and Fal Wan Prime uses `audio`. Seedance 2.5, H3, H3 Max loops and Gemini Omni Flash 1.2 can return audio without a toggle. Read `reference/native-audio.md` and the model reference.
 
 A character's voice in a video comes from their approved Casting voice: generate the line with `generation_submit` naming the speaker (`character_name`; `pr0ta-audio` → "One voice per speaker") and pass that take as the shot's audio, or pass the approved voice as the reference. The Operator's video request (and its Production Queue render of a shot's line) is refused when the audio is a take whose voice was copied from a clip nobody approved, or a cut of one. A wrong voice in a kept single-speaker video take is fixed with Voice Change when the speaker's approved voice is an ElevenLabs voice; a take with several speakers, or an approved voice that is only a clip, needs a new take.
 

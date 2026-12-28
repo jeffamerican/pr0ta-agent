@@ -52,7 +52,7 @@ These generic multimodal arrays are limited to the exact reference-capable model
 | `beeble/switchx` | `video_to_video` | Optional when a reference image is sent | Source video plate | `video_asset_id`/`video_url`; optional single `reference_image_asset_ids[0]`/`reference_image_url`, `alpha_mode`, `alpha_asset_id`/`alpha_uri`, `alpha_media_kind`, `max_resolution` | Plate pixels stay; the masked region is regenerated and the kept subject relit; PR0TA registers render, alpha, and source outputs and chunks plates over 240 frames. Read `pr0ta-hybrid` |
 | `fal-ai/birefnet/v2/video` | `video_to_video` | None (omit) | Source video | `video_asset_id`/`video_url`; `parameters`: `model`, `output_mask`, `operating_resolution`, `refine_foreground`, `video_output_type`, `video_quality`, `video_write_mode` | Matte route; returns `matte_asset_id` and `plate_asset_id`. Read `pr0ta-hybrid` |
 | `bria/video/background-removal` | `video_to_video` | None (omit) | Source video | `video_asset_id`/`video_url`; `parameters`: `background_color`, `output_container_and_codec` | RGBA cutout, not a luma matte; `Transparent` requires `webm_vp9` or a ProRes container |
-| `minimax/h3-max/text-to-video` | `txt_to_vid` | Required | None | No refs | 5–15s, 480P/768P, prompt expansion required/defaulted |
+| `minimax/h3-max/text-to-video` | `txt_to_vid` | Required | None | No refs | 0.92–15s, 480P/768P/1080P, optional `generate_audio` |
 | `minimax/h3-max/image-to-video` | I2V / FFLF | Required | Start image in PR0TA; optional end | `image_url`, optional `end_image_url` | Output aspect follows first image |
 | `minimax/h3-max/multi-angle/image-to-video` | Camera-trajectory I2V | Optional (blank freezes the scene) | One image | `image_url`; optional `camera_trajectory` (2–12 keyframes) | `prompt_expansion_mode` `balanced`/`quality`; 5–15s; 480P/768P/1080P. Read `hailuo-h3.md` |
 | `minimax/h3-max/reference-to-video` | Reference video | Required | Image or video | Up to 9 image, 3 video, 3 audio refs; 12 files total | Audio-only rejected; literal `Image N` roles |
@@ -292,7 +292,9 @@ PR0TA's unified fields are convenience fields, not provider-native fields. A uni
 | **Gemini Omni Flash 1.2 I2V** | `POST /google/gemini-omni-flash/v1.2/image-to-video` | `prompt`, `image_url` | optional `end_image_url` |
 | **Gemini Omni Flash 1.2 R2V** | `POST /google/gemini-omni-flash/v1.2/reference-to-video` | `prompt` plus references in PR0TA | `image_urls[]` (10), `reference_video_urls[]` (3) |
 | **Gemini Omni Flash 1.2 Edit** | `POST /google/gemini-omni-flash/v1.2/edit` | `prompt`, `video_url` | optional `resolution` |
-| **MiniMax H3 Max I2V** | `POST /minimax/h3-max/image-to-video` | `prompt`, image in PR0TA, `prompt_expansion_mode` | `image_url`, optional `end_image_url` |
+| **Kling 4.5 Preview Reference** | `POST /kling/v4.5-preview/reference-to-video` | `prompt`, one to nine images | `image_urls` in prompt order |
+| **MiniMax H3 Max Image Loop** | `POST /minimax/h3-max/image-to-video/loop` | `prompt`, one opening image | `image_url` |
+| **MiniMax H3 Max I2V** | `POST /minimax/h3-max/image-to-video` | `prompt`, image in PR0TA | `image_url`, optional `end_image_url` |
 | **Hailuo H3 I2V** | `POST /fal-ai/minimax/hailuo-03/image-to-video` | `prompt`, `image_url` | `image_url`, optional `end_image_url` |
 | **Hailuo H3 R2V** | `POST /fal-ai/minimax/hailuo-03/reference-to-video` | `prompt`, image or video | `reference_image_urls[]`, `reference_video_urls[]`, optional `reference_audio_urls[]` |
 
@@ -366,7 +368,10 @@ Duration is route-specific. Use whole seconds where the route takes an integer a
 | `alibaba/wan-3.0-prime/*` | `smart` or `2`..`30`; omitted means `5` |
 | `google/gemini-omni-flash/v1.2/{text,image,reference}-to-video` | `3`..`15`; I2V caps at `10` with an end image |
 | `google/gemini-omni-flash/v1.2/edit` | not exposed; follows the source |
-| `minimax/h3-max/*` generation routes | `5`..`15` |
+| `minimax/h3-max/{text,image,reference}-to-video` | `0.92`..`15` or at least 2 seconds with target audio |
+| `minimax/h3-max/{text,image}-to-video/loop` | `2.125`, `4.25`, `6.375`, `8.5`, `10.625` or `12.75` |
+| `kling/v4.5-preview/reference-to-video` | `3`..`45` whole seconds or `auto` |
+| `minimax/h3-max/multi-angle/image-to-video` | `5`..`15` |
 | `minimax/h3-max/lip-sync/image-to-video` | follows the audio (5–14.8 s) |
 | `fal-ai/minimax/hailuo-03/*` | `5`..`15` |
 | `blackforestlabs/flux-3/*` generation routes | `5`..`20`; first/last and keyframes need an explicit integer |
