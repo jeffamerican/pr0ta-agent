@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "skills_version": "6.24.23",
-  "released_at": "2026-12-27",
-  "source_revision": "v6.24.23",
-  "minimum_platform_version": "1.29.104",
+  "skills_version": "6.24.24",
+  "released_at": "2026-12-31",
+  "source_revision": "v6.24.24",
+  "minimum_platform_version": "1.29.105",
   "distribution_repository": "https://github.com/jeffamerican/pr0ta-agent",
   "mcp_endpoint": "https://app.pr0ta.com/api/mcp/mcp",
   "documentation_url": "https://www.protafilmmaker.com/downloads/skills/",
@@ -12,8 +12,8 @@
     "claude": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta.plugin",
     "universal": "https://github.com/jeffamerican/pr0ta-agent/releases/latest/download/pr0ta-skills.zip"
   },
-  "platform_revision": "pr0ta-platform-07724-qol",
-  "bundle_sha256": "38858d9dfbd6b43b7064f8016875f1a8d856f7d22bb322f4908ac8f199b1e776",
+  "platform_revision": "pr0ta-platform-07730-wuq",
+  "bundle_sha256": "fc1ed5ec71ada02d52b4da59b3595c4c53dd445641d58b82b148b0463a6d5ce2",
   "skills": [
     {
       "name": "pr0ta",
@@ -483,7 +483,7 @@
     {
       "name": "pr0ta-video",
       "description": "PR0TA video generation and repair: text-to-video, image-to-video, reference-to-video, first/last frame, keyframes, extend, video edit and video-to-video, lip-sync, motion control and motion transfer, camera moves and multi-angle trajectories, native audio and dialogue, multi-shot continuity, on-screen text, duration limits, upscale, and provider recovery. Read when generating, extending, editing, or troubleshooting video.",
-      "content_sha256": "2d853850cec073e1c53252375fa7ef10aae120f26fac1656f75470d5bbf5b5d2",
+      "content_sha256": "5287a0d35882d31b7ce6cace66ff15c91eb44e663d96e1f9254d39d10e002553",
       "documents": [
         {
           "path": "SKILL.md",
@@ -579,7 +579,7 @@
         },
         {
           "path": "reference/seedance-2.6.md",
-          "sha256": "3634edea19bd42e8cfcc9183dca107dadf9f88b344ff01010bf6d95c11e7d172"
+          "sha256": "b8e125c28ad737d7e19ba20619ec93ae25cc371259560394f04674d34935ac50"
         },
         {
           "path": "reference/seedance-global-storyboard.md",

@@ -5,6 +5,11 @@ extension workflows. Check `models_get_defaults` for the exact provider ID.
 Keep a saved 2.5 draft on its original route when finishing it. Use the
 2.5 guide for 480p, 2.5 Flash and saved 2.5 workflows.
 
+The current 2.6 routes render directly. A 720p take has no native draft ID.
+Generating at 1080p or 4K costs another render and can change the take.
+For a draft you can finish later, choose a Seedance 2.5 route whose
+`models_get_defaults` response includes `draft_mode` before generating.
+
 | Provider | Workflows | Contract |
 | --- | --- | --- |
 | Fal | `bytedance/seedance-2.6/text-to-video`, `image-to-video` and `reference-to-video` | 720p, 1080p, 4K. 4–30 seconds or auto. The image route accepts an optional ending frame. The reference route uses `task` to choose reference, editing or extension. Up to 30 images, 10 clips and 10 audio references, 50 total. |
